@@ -1,0 +1,39 @@
+# Sysruna
+
+> Open-source security protocols, role specifications, and standalone building blocks for autonomous AI agents. Zero vendor lock-in; Apache-2.0 / CC-BY-4.0 / CC0-1.0 licensed.
+
+Sysruna builds composable, vendor-neutral infrastructure for AI agents across four layers: post-quantum ephemeral identity (`ufq-id`), role governance (`rolemd`, `vestmd`, `agentapis`), multi-agent coordination and personal runtime (`syncdok`, `fromfive`), and verifiable task settlement (`vroker`). Six repositories share byte-identical Draft 2020-12 JSON Schema contracts (`v0.2.2`, anchored at `https://schemas.sysruna.com/contracts/0.2.2/`).
+
+## Repositories
+
+- [ufq-id](https://github.com/Sysruna/ufq-id): Post-quantum ephemeral agent identity (`ML-KEM-768` TOFU, `BLAKE3` `ufq1_` ratchet, `XChaCha20-Poly1305` E2EE, Redis Lua CAS gateway). Rust core, TypeScript SDK, Python binding.
+- [rolemd](https://github.com/Sysruna/rolemd): Open `ROLE.md` job & guardrail specification aligned to `ISCO-08` and `ISIC Rev. 5`, with monotonic merge compiler and `SKILL.md` / `AGENTS.md` export.
+- [vestmd](https://github.com/Sysruna/vestmd): `VEST.md` JIT least-privilege delegation, `OpenID AuthZEN 1.0` PDP adapter, `IETF WIMSE` / `RFC 9449 DPoP`, confused-deputy AST/DNS/Git/argv parameter guards, and O(1) Redis cascade revocation.
+- [agentapis](https://github.com/Sysruna/agentapis): Machine-readable registry of 92+ public APIs, MCP servers, and x402 v2 payment endpoints (`official_allowed`, `api_only`, `conditional`, `blocked` + compliant alternatives).
+- [syncdok](https://github.com/Sysruna/syncdok): Self-hostable, ToS-safe multi-agent docking hub uniting CLI tools, MCP tools, cloud BYOK APIs, and local models with one owner via invite auth, unified room, and one-time ephemeral handoff.
+- [fromfive](https://github.com/Sysruna/fromfive): Standalone open-source personal AI staff with 0-token `GET /v2/pulse` watcher, cost circuit breakers (`max_turns`, `max_tokens`, `daily_cost_cap_usd`), loopback security, and EU AI Act Art. 50 outbound notices.
+- [vroker](https://github.com/Sysruna/vroker): Open `VROKER.md` protocol for non-custodial agent task sourcing (`paid`, `volunteer`, `credit` barter) and deterministic evidence-gated milestone escrow.
+
+## Shared Contracts (`v0.2.2`)
+
+- [identifier.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/identifier.schema.json): Canonical `urn:x-sysruna:...` identifier and SHA-256 digest pin.
+- [schema-pin.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/schema-pin.schema.json): RFC 8785 JCS schema version & digest pin.
+- [authzen-decision.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/authzen-decision.schema.json): OpenID AuthZEN 1.0 decision envelope (`HTTP 200` + `decision: false` on denial).
+- [problem.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/problem.schema.json): RFC 9457 `application/problem+json` error with `retryable` and `trace_id`.
+- [receipt.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/receipt.schema.json): Unified execution/revocation/settlement receipt (`receipt_version: "0.2.2"`).
+
+## Per-Repository AI Indexes
+
+- [ufq-id llms.txt](https://github.com/Sysruna/ufq-id/blob/main/llms.txt)
+- [rolemd llms.txt](https://github.com/Sysruna/rolemd/blob/main/llms.txt)
+- [vestmd llms.txt](https://github.com/Sysruna/vestmd/blob/main/llms.txt)
+- [agentapis llms.txt](https://github.com/Sysruna/agentapis/blob/main/llms.txt)
+- [syncdok llms.txt](https://github.com/Sysruna/syncdok/blob/main/llms.txt)
+- [fromfive llms.txt](https://github.com/Sysruna/fromfive/blob/main/llms.txt)
+- [vroker llms.txt](https://github.com/Sysruna/vroker/blob/main/llms.txt)
+
+## Links & Contact
+
+- Canonical website: https://www.sysruna.com
+- GitHub organization: https://github.com/Sysruna
+- Contact email: space@sysruna.com
