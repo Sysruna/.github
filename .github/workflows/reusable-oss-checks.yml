@@ -1,0 +1,49 @@
+name: Reusable OSS Checks
+
+on:
+  workflow_call:
+    inputs:
+      check_brand_leaks:
+        type: boolean
+        default: true
+      check_dco:
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+
+      - name: Check legacy owner / internal brand leaks
+        if: inputs.check_brand_leaks
+        run: |
+          if git grep -nEi 'vroker\.vercel\.app|dooly@sysruna|hana@sysruna' -- . ':(exclude).github/workflows/reusable-oss-checks.yml'; then
+            echo "::error::Internal hub or legacy agent reference found in tracked files."
+            exit 1
+          fi
+          echo "OK: no internal hub or legacy agent references."
+
+      - name: Check basic secret patterns
+        run: |
+          if git grep -nE '(ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[0-9A-Z]{16})' -- . ':(exclude).github/workflows/reusable-oss-checks.yml'; then
+            echo "::error::Potential credential literal detected."
+            exit 1
+          fi
+          echo "OK: no credential-shaped literals detected."
+
+      - name: Check DCO Signed-off-by on HEAD commit
+        if: inputs.check_dco
+        run: |
+          if git log -1 --format=%B | grep -qE '^Signed-off-by: .+ <.+>'; then
+            echo "OK: DCO trailer present on HEAD."
+          else
+            echo "::error::Missing Signed-off-by trailer on HEAD commit."
+            exit 1
+          fi
