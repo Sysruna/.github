@@ -9,6 +9,9 @@ on:
       check_dco:
         type: boolean
         default: true
+      check_contracts:
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -19,16 +22,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 20
+          fetch-depth: 0
 
       - name: Check legacy owner / internal brand leaks
         if: inputs.check_brand_leaks
         run: |
-          if git grep -nEi 'vroker\.vercel\.app|dooly@sysruna|hana@sysruna' -- . ':(exclude).github/workflows/reusable-oss-checks.yml'; then
-            echo "::error::Internal hub or legacy agent reference found in tracked files."
+          if git grep -nEi 'vroker\.vercel\.app|dooly@sysruna|hana@sysruna|wgd85/' -- . ':(exclude).github/workflows/reusable-oss-checks.yml' ':(exclude)CHANGELOG.md'; then
+            echo "::error::Internal hub or legacy owner reference found in tracked files."
             exit 1
           fi
-          echo "OK: no internal hub or legacy agent references."
+          echo "OK: no internal hub or legacy owner references."
 
       - name: Check basic secret patterns
         run: |
@@ -38,12 +41,41 @@ jobs:
           fi
           echo "OK: no credential-shaped literals detected."
 
-      - name: Check DCO Signed-off-by on HEAD commit
-        if: inputs.check_dco
+      - name: Validate contracts.lock.json when present
+        if: inputs.check_contracts
         run: |
-          if git log -1 --format=%B | grep -qE '^Signed-off-by: .+ <.+>'; then
-            echo "OK: DCO trailer present on HEAD."
+          if [ -f contracts.lock.json ]; then
+            python3 -c "import json; d=json.load(open('contracts.lock.json')); assert isinstance(d, dict) and d, 'empty contracts.lock.json'; print('OK: contracts.lock.json valid JSON')"
           else
-            echo "::error::Missing Signed-off-by trailer on HEAD commit."
+            echo "SKIP: no contracts.lock.json in this repo."
+          fi
+
+      - name: Check DCO Signed-off-by & author email across commit range
+        if: inputs.check_dco
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            RANGE="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          elif [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            RANGE="${{ github.event.before }}..${{ github.event.after }}"
+          else
+            RANGE="HEAD~1..HEAD"
+            if ! git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+              RANGE="HEAD"
+            fi
+          fi
+          MISSING=0
+          for sha in $(git rev-list "$RANGE"); do
+            MSG=$(git log -1 --format=%B "$sha")
+            AUTHOR_EMAIL=$(git log -1 --format=%ae "$sha")
+            if ! echo "$MSG" | grep -Eq "^Signed-off-by: .+ <.+@.+>$"; then
+              echo "::error::Commit $sha is missing a valid 'Signed-off-by: Name <email>' DCO trailer."
+              MISSING=1
+            elif ! echo "$MSG" | grep -Fq "<$AUTHOR_EMAIL>"; then
+              echo "::warning::Commit $sha Signed-off-by email differs from author email ($AUTHOR_EMAIL)."
+            fi
+          done
+          if [ "$MISSING" -ne 0 ]; then
             exit 1
           fi
+          echo "OK: DCO check passed for range $RANGE."

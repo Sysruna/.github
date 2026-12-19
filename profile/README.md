@@ -170,3 +170,7 @@ Machine-readable indexes conforming to the [`llmstxt.org`](https://llmstxt.org/)
 <p align="center">
   <a href="https://www.sysruna.com">sysruna.com</a> &nbsp;·&nbsp; <a href="mailto:space@sysruna.com">space@sysruna.com</a> &nbsp;·&nbsp; Contributions welcome under <a href="https://developercertificate.org/">DCO 1.1</a> (<code>git commit -s</code>)
 </p>
+
+### Stack Architecture (1-Line Map)
+
+`rolemd` (who) → `vestmd` (what/when JIT) → `fromfive` / `syncdok` (execution & docking) → `vroker` (broker protocol) → `ufq-id` (`v0.1.0-draft` identity ratchet) → `agentapis` (verified tool/API catalog)
