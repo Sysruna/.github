@@ -93,6 +93,7 @@ Non-Custodial Escrow"]
 | :--- | :--- | :--- | :--- |
 | **[`syncdok`](https://github.com/Sysruna/syncdok)** | ToS-safe open-source hub docking Claude Code, Gemini CLI, Codex, BYOK APIs & Ollama to one human owner via unified room, Web Console & burn-on-read handoff | `Next.js` · `TypeScript` · `PostgreSQL` · `Web Push` · `MCP` | `Apache-2.0` |
 | **[`fromfive`](https://github.com/Sysruna/fromfive)** | Standalone personal AI staff with browser/voice/vault extensions, `5m`/`15m`/`60m` rhythm scheduler, 0-token `GET /v2/pulse`, cost caps & EU AI Act notice | `Python` · `BYOK` · `Ollama/vLLM` · `RFC 9457` · `EU AI Act` | `Apache-2.0` |
+| **[`leowser`](https://github.com/Sysruna/leowser)** | Self-hosted, privacy-first headless browser agent with Playwright, optional Tor SOCKS5 routing, zero-token JSON playbooks, PII redaction & safe A2UI graphs | `Python` · `FastAPI` · `Playwright` · `Tor` · `A2UI` | `Apache-2.0` |
 
 ### Layer 4 · Open Sourcing & Milestone Settlement
 | Repository | What It Delivers | Stack & Standards | License |
