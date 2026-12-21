@@ -23,6 +23,7 @@
 | Challenge in Production Agent Systems | The Sysruna Building Block Answer |
 | :--- | :--- |
 | **Static long-lived API keys leak & replay easily** | **[`ufq-id`](https://github.com/Sysruna/ufq-id)** binds sessions via **ML-KEM-768** TOFU and derives one-time **`BLAKE3`** (`ufq1_...`) identifiers per turn |
+| **Shared agent secrets end up in `.env` files & chat logs** | **[`safedok`](https://github.com/Sysruna/safedok)** encrypts secrets with **AES-256-GCM**, enforces **RBAC + TOTP 2FA**, and injects strictly in memory (`safedok run`) |
 | **Generic `AGENTS.md` / prompts weaken under domain pressure** | **[`rolemd`](https://github.com/Sysruna/rolemd)** compiles **ISCO-08 / ISIC Rev. 5** roles + statutory overlays with monotonic risk tightening |
 | **Prompt-injected tools exploit SQL, Git, SSRF & argv inputs** | **[`vestmd`](https://github.com/Sysruna/vestmd)** enforces **OpenID AuthZEN 1.0**, **DPoP**, parameter AST/DNS guards & O(1) Redis Lua revocation |
 | **Agents hit Cloudflare walls, CAPTCHAs & ToS bans** | **[`agentapis`](https://github.com/Sysruna/agentapis)** indexes **92+ APIs, MCP & x402** endpoints with access tiers & compliant alternatives |
@@ -43,6 +44,8 @@ flowchart LR
   subgraph L1["1 · Identity & Ingress"]
     UFQ["UFQ-ID
 ML-KEM-768 · BLAKE3 · CAS"]
+    SAFE["safedok
+AES-256-GCM · RBAC · TOTP"]
   end
   subgraph L2["2 · Governance & Policy"]
     ROLE["rolemd
@@ -80,6 +83,7 @@ Non-Custodial Escrow"]
 | Repository | What It Delivers | Stack & Standards | License |
 | :--- | :--- | :--- | :--- |
 | **[`ufq-id`](https://github.com/Sysruna/ufq-id)** | Post-quantum TOFU onboarding (`ML-KEM-768`), forward-secure `BLAKE3` (`ufq1_...`) one-time identifiers, `XChaCha20-Poly1305` E2EE & atomic Redis Lua CAS gateway | `Rust` · `TypeScript` · `Python` · `Redis Lua` · `FIPS 203` · `RFC 9457` | `Apache-2.0` |
+| **[`safedok`](https://github.com/Sysruna/safedok)** | Self-hosted, zero-disk, RBAC-gated shared encrypted vault with envelope `AES-256-GCM`, RFC 6238 TOTP unlock, D-7/D-1 HMAC expiry webhooks & MCP/HTTP delivery | `Python` · `AES-256-GCM` · `TOTP` · `MCP` · `UFQ-ID` | `Apache-2.0` |
 
 ### Layer 2 · Role Governance, Runtime Authorization & Tool Discovery
 | Repository | What It Delivers | Stack & Standards | License |
@@ -164,7 +168,7 @@ All six contract-sharing repositories (`rolemd`, `vestmd`, `agentapis`, `syncdok
 Machine-readable indexes conforming to the [`llmstxt.org`](https://llmstxt.org/) standard are published across the organization so AI coding assistants and search engines cite exact specs:
 
 - **Master Stack Index**: [`profile/llms.txt`](./llms.txt)
-- **Per-Repository `llms.txt`**: [`ufq-id`](https://github.com/Sysruna/ufq-id/blob/main/llms.txt) · [`rolemd`](https://github.com/Sysruna/rolemd/blob/main/llms.txt) · [`vestmd`](https://github.com/Sysruna/vestmd/blob/main/llms.txt) · [`agentapis`](https://github.com/Sysruna/agentapis/blob/main/llms.txt) · [`syncdok`](https://github.com/Sysruna/syncdok/blob/main/llms.txt) · [`fromfive`](https://github.com/Sysruna/fromfive/blob/main/llms.txt) · [`vroker`](https://github.com/Sysruna/vroker/blob/main/llms.txt)
+- **Per-Repository `llms.txt`**: [`ufq-id`](https://github.com/Sysruna/ufq-id/blob/main/llms.txt) · [`rolemd`](https://github.com/Sysruna/rolemd/blob/main/llms.txt) · [`vestmd`](https://github.com/Sysruna/vestmd/blob/main/llms.txt) · [`agentapis`](https://github.com/Sysruna/agentapis/blob/main/llms.txt) · [`syncdok`](https://github.com/Sysruna/syncdok/blob/main/llms.txt) · [`fromfive`](https://github.com/Sysruna/fromfive/blob/main/llms.txt) · [`vroker`](https://github.com/Sysruna/vroker/blob/main/llms.txt) · [`leowser`](https://github.com/Sysruna/leowser/blob/main/llms.txt) · [`safedok`](https://github.com/Sysruna/safedok/blob/main/llms.txt)
 
 ---
 
@@ -174,4 +178,4 @@ Machine-readable indexes conforming to the [`llmstxt.org`](https://llmstxt.org/)
 
 ### Stack Architecture (1-Line Map)
 
-`rolemd` (who) → `vestmd` (what/when JIT) → `fromfive` / `syncdok` (execution & docking) → `vroker` (broker protocol) → `ufq-id` (`v0.1.0-draft` identity ratchet) → `agentapis` (verified tool/API catalog)
+`ufq-id` (identity ratchet) + `safedok` (zero-disk shared vault) → `rolemd` (who) → `vestmd` (what/when JIT) → `fromfive` / `syncdok` / `leowser` (execution, docking & browser) → `vroker` (broker protocol) → `agentapis` (verified tool/API catalog)
