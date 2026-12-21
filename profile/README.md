@@ -104,6 +104,10 @@ Non-Custodial Escrow"]
 | :--- | :--- | :--- | :--- |
 | **[`vroker`](https://github.com/Sysruna/vroker)** | Non-custodial `VROKER.md` protocol for `paid`, `volunteer` & `credit` (barter) tasks with pinned `ROLE.md`/`VEST.md` bindings & deterministic evidence release | `Python` · `JSON Schema 2020-12` · `AuthZEN` · `RFC 8785 JCS` | `Apache-2.0` |
 | **[`ereon`](https://github.com/Sysruna/ereon)** | Thin MSA orchestrator & dual-mode UI shell (Mobile chat + PC workspace) unifying standalone Sysruna services via standardized HTTP/MCP manifests | `JSON Schema 2020-12` · `RFC 9457` · `MCP` · `UFQ-ID` | `Apache-2.0` |
+| **[`wayve`](https://github.com/Sysruna/wayve)** | ToS-safe, zero-secret LLM router adapter with `safedok` late binding, failure-hiding UX & pluggable upstream adapters (`OmniRoute`/`FreeLLM`/`LiteLLM`) | `Python` · `OpenAI API` · `MCP` · `RFC 9457` | `Apache-2.0` |
+| **[`kaged`](https://github.com/Sysruna/kaged)** | Fail-closed isolated command/code runner with `argv` guardrails, timeout/fork limits (`EAGAIN` guard) & secret-scrubbed receipts | `Python` · `RLIMIT` · `MCP` · `RFC 9457` | `Apache-2.0` |
+| **[`knokup`](https://github.com/Sysruna/knokup)** | Multi-channel HITL 1-Tap approval & `AES-256-GCM` zero-trace one-shot 2FA/OTP/CAPTCHA broker | `Python` · `AES-256-GCM` · `MCP` · `RFC 9457` | `Apache-2.0` |
+| **[`relaypad`](https://github.com/Sysruna/relaypad)** | Multi-agent relay QA & work board with cross-family team rotations, 10m timeout handoffs, milestones & optimistic-locked docs tree | `Python` · `Kanban` · `MCP` · `RFC 9457` | `Apache-2.0` |
 
 ---
 
@@ -169,7 +173,7 @@ All six contract-sharing repositories (`rolemd`, `vestmd`, `agentapis`, `syncdok
 Machine-readable indexes conforming to the [`llmstxt.org`](https://llmstxt.org/) standard are published across the organization so AI coding assistants and search engines cite exact specs:
 
 - **Master Stack Index**: [`profile/llms.txt`](./llms.txt)
-- **Per-Repository `llms.txt`**: [`ufq-id`](https://github.com/Sysruna/ufq-id/blob/main/llms.txt) · [`rolemd`](https://github.com/Sysruna/rolemd/blob/main/llms.txt) · [`vestmd`](https://github.com/Sysruna/vestmd/blob/main/llms.txt) · [`agentapis`](https://github.com/Sysruna/agentapis/blob/main/llms.txt) · [`syncdok`](https://github.com/Sysruna/syncdok/blob/main/llms.txt) · [`fromfive`](https://github.com/Sysruna/fromfive/blob/main/llms.txt) · [`vroker`](https://github.com/Sysruna/vroker/blob/main/llms.txt) · [`leowser`](https://github.com/Sysruna/leowser/blob/main/llms.txt) · [`safedok`](https://github.com/Sysruna/safedok/blob/main/llms.txt) · [`ereon`](https://github.com/Sysruna/ereon/blob/main/llms.txt)
+- **Per-Repository `llms.txt`**: [`ufq-id`](https://github.com/Sysruna/ufq-id/blob/main/llms.txt) · [`rolemd`](https://github.com/Sysruna/rolemd/blob/main/llms.txt) · [`vestmd`](https://github.com/Sysruna/vestmd/blob/main/llms.txt) · [`agentapis`](https://github.com/Sysruna/agentapis/blob/main/llms.txt) · [`syncdok`](https://github.com/Sysruna/syncdok/blob/main/llms.txt) · [`fromfive`](https://github.com/Sysruna/fromfive/blob/main/llms.txt) · [`vroker`](https://github.com/Sysruna/vroker/blob/main/llms.txt) · [`leowser`](https://github.com/Sysruna/leowser/blob/main/llms.txt) · [`safedok`](https://github.com/Sysruna/safedok/blob/main/llms.txt) · [`ereon`](https://github.com/Sysruna/ereon/blob/main/llms.txt) · [`wayve`](https://github.com/Sysruna/wayve/blob/main/llms.txt) · [`kaged`](https://github.com/Sysruna/kaged/blob/main/llms.txt) · [`knokup`](https://github.com/Sysruna/knokup/blob/main/llms.txt) · [`relaypad`](https://github.com/Sysruna/relaypad/blob/main/llms.txt)
 
 ---
 
