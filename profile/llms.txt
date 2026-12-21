@@ -39,3 +39,4 @@ Sysruna builds composable, vendor-neutral infrastructure for AI agents across fo
 - Contact email: space@sysruna.com
 - [leowser](https://github.com/Sysruna/leowser): Self-hosted, privacy-first browser agent with Playwright, optional Tor SOCKS5 routing, zero-token JSON playbooks, PII redaction, and safe A2UI output.
 - [safedok](https://github.com/Sysruna/safedok): Self-hosted, zero-disk, RBAC-gated shared encrypted vault with AES-256-GCM, TOTP 2FA unlock, UFQ-ID auth hooks, D-7/D-1 expiry webhooks, and MCP/HTTP delivery.
+- [ereon](https://github.com/Sysruna/ereon): Thin open-source MSA orchestrator and dual-mode UI shell composing standalone Sysruna AI agent services over standardized HTTP/MCP contracts.

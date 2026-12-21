@@ -103,6 +103,7 @@ Non-Custodial Escrow"]
 | Repository | What It Delivers | Stack & Standards | License |
 | :--- | :--- | :--- | :--- |
 | **[`vroker`](https://github.com/Sysruna/vroker)** | Non-custodial `VROKER.md` protocol for `paid`, `volunteer` & `credit` (barter) tasks with pinned `ROLE.md`/`VEST.md` bindings & deterministic evidence release | `Python` · `JSON Schema 2020-12` · `AuthZEN` · `RFC 8785 JCS` | `Apache-2.0` |
+| **[`ereon`](https://github.com/Sysruna/ereon)** | Thin MSA orchestrator & dual-mode UI shell (Mobile chat + PC workspace) unifying standalone Sysruna services via standardized HTTP/MCP manifests | `JSON Schema 2020-12` · `RFC 9457` · `MCP` · `UFQ-ID` | `Apache-2.0` |
 
 ---
 
@@ -168,7 +169,7 @@ All six contract-sharing repositories (`rolemd`, `vestmd`, `agentapis`, `syncdok
 Machine-readable indexes conforming to the [`llmstxt.org`](https://llmstxt.org/) standard are published across the organization so AI coding assistants and search engines cite exact specs:
 
 - **Master Stack Index**: [`profile/llms.txt`](./llms.txt)
-- **Per-Repository `llms.txt`**: [`ufq-id`](https://github.com/Sysruna/ufq-id/blob/main/llms.txt) · [`rolemd`](https://github.com/Sysruna/rolemd/blob/main/llms.txt) · [`vestmd`](https://github.com/Sysruna/vestmd/blob/main/llms.txt) · [`agentapis`](https://github.com/Sysruna/agentapis/blob/main/llms.txt) · [`syncdok`](https://github.com/Sysruna/syncdok/blob/main/llms.txt) · [`fromfive`](https://github.com/Sysruna/fromfive/blob/main/llms.txt) · [`vroker`](https://github.com/Sysruna/vroker/blob/main/llms.txt) · [`leowser`](https://github.com/Sysruna/leowser/blob/main/llms.txt) · [`safedok`](https://github.com/Sysruna/safedok/blob/main/llms.txt)
+- **Per-Repository `llms.txt`**: [`ufq-id`](https://github.com/Sysruna/ufq-id/blob/main/llms.txt) · [`rolemd`](https://github.com/Sysruna/rolemd/blob/main/llms.txt) · [`vestmd`](https://github.com/Sysruna/vestmd/blob/main/llms.txt) · [`agentapis`](https://github.com/Sysruna/agentapis/blob/main/llms.txt) · [`syncdok`](https://github.com/Sysruna/syncdok/blob/main/llms.txt) · [`fromfive`](https://github.com/Sysruna/fromfive/blob/main/llms.txt) · [`vroker`](https://github.com/Sysruna/vroker/blob/main/llms.txt) · [`leowser`](https://github.com/Sysruna/leowser/blob/main/llms.txt) · [`safedok`](https://github.com/Sysruna/safedok/blob/main/llms.txt) · [`ereon`](https://github.com/Sysruna/ereon/blob/main/llms.txt)
 
 ---
 
