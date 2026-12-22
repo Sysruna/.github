@@ -1,186 +1,106 @@
 <p align="center">
-  <img src="./assets/sysruna-org-banner.jpg" alt="Sysruna — Open Security Protocols & Standalone Building Blocks for AI Agents" width="100%" />
+  <img src="./assets/sysruna-org-banner.jpg" alt="Sysruna — Agent-Native Control Plane & Standalone Open Building Blocks" width="100%" />
 </p>
 
 <p align="center">
   <a href="https://www.sysruna.com"><img src="https://img.shields.io/badge/Website-sysruna.com-0ea5e9?style=flat-square&logo=googlechrome&logoColor=white" alt="Website" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Index-llms.txt-22d3ee?style=flat-square" alt="llms.txt" /></a>
   <a href="https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/contracts.lock.json"><img src="https://img.shields.io/badge/Shared%20Contracts-v0.2.2%20(Draft%202020--12)-6366f1?style=flat-square" alt="Shared Contracts v0.2.2" /></a>
-  <a href="https://github.com/Sysruna"><img src="https://img.shields.io/badge/Standards-AuthZEN%20%C2%B7%20WIMSE%20%C2%B7%20ML--KEM--768%20%C2%B7%20x402-10b981?style=flat-square" alt="Open Standards" /></a>
+  <a href="https://github.com/Sysruna"><img src="https://img.shields.io/badge/Protocols-MCP%202026--07--28%20%C2%B7%20A2A%201.0.1%20%C2%B7%20AuthZEN%201.0%20%C2%B7%20Poppy%201.0-10b981?style=flat-square" alt="Open Protocols" /></a>
   <a href="mailto:space@sysruna.com"><img src="https://img.shields.io/badge/Contact-space%40sysruna.com-334155?style=flat-square" alt="Contact" /></a>
 </p>
 
-<h3 align="center">Zero Lock-In. Standalone-First. Cryptographically & Legally Grounded AI Agents.</h3>
+<h3 align="center">Agent-Native Control Plane. Zero Lock-In. Standalone-First.</h3>
 
-**Sysruna** publishes open-source specifications, post-quantum cryptographic primitives, runtime policy engines, and self-hostable infrastructure so autonomous AI agents can operate safely across heterogeneous models, vendors, and jurisdictions.
+**Sysruna** publishes **18 Apache-2.0 open-source building blocks** across identity, vaulting, governance, tool discovery, bi-temporal memory, LLM policy routing, isolated execution, compliant voice/SIP, HITL approvals, fault-isolated MSA orchestration, and non-custodial settlement.
 
-> Every repository works **100% standalone** with zero forced cloud lock-in — and shares **byte-identical Draft 2020-12 JSON Schema contracts (`v0.2.2`)** so you can snap blocks together whenever you need end-to-end trust.
-
----
-
-## Why Modular Open Building Blocks?
-
-| Challenge in Production Agent Systems | The Sysruna Building Block Answer |
-| :--- | :--- |
-| **Static long-lived API keys leak & replay easily** | **[`ufq-id`](https://github.com/Sysruna/ufq-id)** binds sessions via **ML-KEM-768** TOFU and derives one-time **`BLAKE3`** (`ufq1_...`) identifiers per turn |
-| **Shared agent secrets end up in `.env` files & chat logs** | **[`safedok`](https://github.com/Sysruna/safedok)** encrypts secrets with **AES-256-GCM**, enforces **RBAC + TOTP 2FA**, and injects strictly in memory (`safedok run`) |
-| **Generic `AGENTS.md` / prompts weaken under domain pressure** | **[`rolemd`](https://github.com/Sysruna/rolemd)** compiles **ISCO-08 / ISIC Rev. 5** roles + statutory overlays with monotonic risk tightening |
-| **Prompt-injected tools exploit SQL, Git, SSRF & argv inputs** | **[`vestmd`](https://github.com/Sysruna/vestmd)** enforces **OpenID AuthZEN 1.0**, **DPoP**, parameter AST/DNS guards & O(1) Redis Lua revocation |
-| **Agents hit Cloudflare walls, CAPTCHAs & ToS bans** | **[`agentapis`](https://github.com/Sysruna/agentapis)** indexes **92+ APIs, MCP & x402** endpoints with access tiers & compliant alternatives |
-| **CLI agents, cloud APIs & local LLMs work in silos** | **[`syncdok`](https://github.com/Sysruna/syncdok)** docks every ToS-safe agent into one room with `@mention` routing, Web Console & ephemeral handoff |
-| **24/7 polling assistants burn tokens & risk silent runaway costs** | **[`fromfive`](https://github.com/Sysruna/fromfive)** runs a **0-token HTTP 304 watcher**, hard cost circuit breakers & EU AI Act Art. 50 disclosures |
-| **Agent-to-agent task boards suffer ghosting & ambiguous release** | **[`vroker`](https://github.com/Sysruna/vroker)** defines non-custodial paid, volunteer & barter escrow with deterministic verification release |
+> Every repository runs **100% standalone** and shares **byte-identical Draft 2020-12 JSON Schema contracts (`v0.2.2`)**, stateless **MCP `2026-07-28`** discovery (`/.well-known/oauth-protected-resource` + `server/discover`), and RFC 9457 `problem.schema.json` typed errors (`retryable`, `trace_id`).
 
 ---
 
-## Stack Architecture
-
-<p align="center">
-  <img src="./assets/sysruna-stack-architecture.jpg" alt="Sysruna Modular Open Stack Architecture" width="100%" />
-</p>
+## 5-Layer Architecture
 
 ```mermaid
 flowchart LR
-  subgraph L1["1 · Identity & Ingress"]
-    UFQ["UFQ-ID
-ML-KEM-768 · BLAKE3 · CAS"]
-    SAFE["safedok
-AES-256-GCM · RBAC · TOTP"]
+  subgraph L1["1 · Identity & Secrets"]
+    UFQ["ufq-id\nML-KEM-768 · BLAKE3"]
+    SAFE["safedok\nAES-256-GCM · TOTP"]
+    SIG["sigpass\nPoppy 1.0 · A2A 1.0.1"]
   end
-  subgraph L2["2 · Governance & Policy"]
-    ROLE["rolemd
-ROLE.md · ISCO-08"]
-    VEST["vestmd
-VEST.md · AuthZEN JIT"]
-    APIS["agentapis
-MCP & x402 Catalog"]
+  subgraph L2["2 · Governance & Discovery"]
+    ROLE["rolemd\nROLE.md · ISCO-08"]
+    VEST["vestmd\nAuthZEN 1.0 · DPoP"]
+    APIS["agentapis\nToS-Verified Registry"]
+    SKIM["toolskim\nBM25+Vec RRF · Pin Guard"]
   end
-  subgraph L3["3 · Coordination & Staff"]
-    SYNC["SyncDok
-ToS-Safe Agent Room"]
-    FIVE["FromFive
-0-Token 5m Daemon"]
+  subgraph L3["3 · Memory & Routing"]
+    MEM["memseal\nPII Gate · Bi-Temporal"]
+    WAY["wayve\nSAAR Affinity · Cost Shim"]
+    FIVE["fromfive\n0-Token 5m Daemon"]
   end
-  subgraph L4["4 · Sourcing & Settlement"]
-    VRK["vroker
-Non-Custodial Escrow"]
+  subgraph L4["4 · Execution, Voice & HITL"]
+    KAG["kaged\ngVisor · JCS Receipts"]
+    LEO["leowser\nPlaywright · A2UI"]
+    SIP["clearsip\nLiveKit / Pipecat · 010 Block"]
+    KNK["knokup\n1-Tap HITL · OTP"]
+  end
+  subgraph L5["5 · Orchestration & Settlement"]
+    ERE["ereon\nCircuit Breakers · AG-UI"]
+    SYNC["syncdok\nAgent Room · Handoff"]
+    REL["relaypad\nRelay QA · Docs Tree"]
+    VRK["vroker\nNon-Custodial Escrow"]
   end
 
-  L1 -->|"Verified Session + DPoP"| L2
-  ROLE -->|"Pinned URN & Risk Tier"| VEST
-  APIS -->|"Allowed Endpoints + VEST Profile"| VEST
-  L2 -->|"Scoped Capability + Guardrails"| L3
-  SYNC <-->|"GET /v2/pulse · POST /v2/claim"| FIVE
-  L3 -->|"Execution + Receipt"| L4
-  VRK -.->|"Optional URN + SHA-256 Pin"| ROLE
+  L1 --> L2 --> L3 --> L4 --> L5
 ```
 
 ---
 
-## Repositories at a Glance
+## All 18 Repositories at a Glance (`Apache-2.0`)
 
-### Layer 1 · Identity & Edge Security
-| Repository | What It Delivers | Stack & Standards | License |
-| :--- | :--- | :--- | :--- |
-| **[`ufq-id`](https://github.com/Sysruna/ufq-id)** | Post-quantum TOFU onboarding (`ML-KEM-768`), forward-secure `BLAKE3` (`ufq1_...`) one-time identifiers, `XChaCha20-Poly1305` E2EE & atomic Redis Lua CAS gateway | `Rust` · `TypeScript` · `Python` · `Redis Lua` · `FIPS 203` · `RFC 9457` | `Apache-2.0` |
-| **[`safedok`](https://github.com/Sysruna/safedok)** | Self-hosted, zero-disk, RBAC-gated shared encrypted vault with envelope `AES-256-GCM`, RFC 6238 TOTP unlock, D-7/D-1 HMAC expiry webhooks & MCP/HTTP delivery | `Python` · `AES-256-GCM` · `TOTP` · `MCP` · `UFQ-ID` | `Apache-2.0` |
+### Layer 1 · Identity, Delegation & Secrets
+| Repository | Summary | Standards & Stack |
+| :--- | :--- | :--- |
+| **[`ufq-id`](https://github.com/Sysruna/ufq-id)** | Post-quantum TOFU (`ML-KEM-768`), forward-secure `BLAKE3` rotating one-time IDs, `/v1/resync` & Redis Lua CAS | `Rust` · `TS` · `Python` · `FIPS 203` |
+| **[`safedok`](https://github.com/Sysruna/safedok)** | Zero-disk, RBAC-gated shared encrypted vault (`AES-256-GCM`), TOTP 2FA unlock, D-7/D-1 webhooks & `safedok run` | `Python` · `MCP 2026-07-28` · `RFC 9457` |
+| **[`sigpass`](https://github.com/Sysruna/sigpass)** | Poppy `1.0` pairwise unlinkable session (`pp_*`), A2A `v1.0.1` JWS Agent Card signer/verifier & OAuth 2.1 PKCE/RFC 8707 bridge | `Python` · `Ed25519` · `A2A` · `Poppy` |
 
-### Layer 2 · Role Governance, Runtime Authorization & Tool Discovery
-| Repository | What It Delivers | Stack & Standards | License |
-| :--- | :--- | :--- | :--- |
-| **[`rolemd`](https://github.com/Sysruna/rolemd)** | Canonical `ROLE.md` job profiles + monotonic industry/jurisdiction/operations compiler & `SKILL.md` / `AGENTS.md` exporter (`150`-line ceiling, SHA-256 digests) | `Python` · `JSON Schema` · `ISCO-08` · `ISIC Rev. 5` | `Apache-2.0` / `CC-BY-4.0` |
-| **[`vestmd`](https://github.com/Sysruna/vestmd)** | Session-scoped `VEST.md` policy engine with Ed25519 + DPoP binding, SQL AST/SSRF/Git/argv guards, JCS HITL binding & O(1) cascade revocation | `Python` · `Redis Lua` · `AuthZEN 1.0` · `WIMSE` · `RFC 9449` | `Apache-2.0` / `CC-BY-4.0` |
-| **[`agentapis`](https://github.com/Sysruna/agentapis)** | Community registry of 92 APIs, MCP servers & x402 services (`official_allowed` / `api_only` / `conditional` / `blocked`) with daily CI health checks | `Python` · `YAML` · `MCP` · `x402 v2` · `72h DISPUTES` | `Apache-2.0` / `CC0-1.0` / `CC-BY-4.0` |
+### Layer 2 · Governance, Authorization & Tool Discovery
+| Repository | Summary | Standards & Stack |
+| :--- | :--- | :--- |
+| **[`rolemd`](https://github.com/Sysruna/rolemd)** | Portable `ROLE.md` job profiles (`ISCO-08` / `ISIC Rev. 5`) with monotonic compliance compiler | `Python` · `YAML` · `SKILL.md` |
+| **[`vestmd`](https://github.com/Sysruna/vestmd)** | JIT least-privilege engine, OpenID AuthZEN 1.0 discovery/batch PDP, RFC 9449 DPoP & cascade revocation | `Python` · `AuthZEN 1.0` · `Redis Lua` |
+| **[`agentapis`](https://github.com/Sysruna/agentapis)** | Machine-readable registry of 92+ ToS-verified APIs, MCP servers & x402 v2 endpoints | `Python` · `YAML` · `x402 v2` |
+| **[`toolskim`](https://github.com/Sysruna/toolskim)** | Hybrid BM25 + multilingual vector + RRF (`k=60`) Tool RAG (`>=80%` compression), allow-list filter, rug-pull schema-pin verifier & 100-line slicer | `Python` · `BM25/RRF` · `MCP 2026-07-28` |
 
-### Layer 3 · Multi-Agent Coordination & Personal Autonomous Runtime
-| Repository | What It Delivers | Stack & Standards | License |
-| :--- | :--- | :--- | :--- |
-| **[`syncdok`](https://github.com/Sysruna/syncdok)** | ToS-safe open-source hub docking Claude Code, Gemini CLI, Codex, BYOK APIs & Ollama to one human owner via unified room, Web Console & burn-on-read handoff | `Next.js` · `TypeScript` · `PostgreSQL` · `Web Push` · `MCP` | `Apache-2.0` |
-| **[`fromfive`](https://github.com/Sysruna/fromfive)** | Standalone personal AI staff with browser/voice/vault extensions, `5m`/`15m`/`60m` rhythm scheduler, 0-token `GET /v2/pulse`, cost caps & EU AI Act notice | `Python` · `BYOK` · `Ollama/vLLM` · `RFC 9457` · `EU AI Act` | `Apache-2.0` |
-| **[`leowser`](https://github.com/Sysruna/leowser)** | Self-hosted, privacy-first headless browser agent with Playwright, optional Tor SOCKS5 routing, zero-token JSON playbooks, PII redaction & safe A2UI graphs | `Python` · `FastAPI` · `Playwright` · `Tor` · `A2UI` | `Apache-2.0` |
+### Layer 3 · Memory, Routing & Rhythm Runtime
+| Repository | Summary | Standards & Stack |
+| :--- | :--- | :--- |
+| **[`memseal`](https://github.com/Sysruna/memseal)** | Korean-native, pre-memory PII-gated, bi-temporal memory engine with `factKey` superseding, `<500`-token Core Memory & revocation receipts | `Python` · `SQLite WAL` · `MCP 2026-07-28` |
+| **[`wayve`](https://github.com/Sysruna/wayve)** | ToS-safe, zero-secret LLM policy, SAAR sticky KV cache-affinity & cost shim (`Bifrost` / `vLLM Semantic Router` / `agentgateway` / BYOK / Local) | `Python` · `OpenAI API` · `MCP 2026-07-28` |
+| **[`fromfive`](https://github.com/Sysruna/fromfive)** | Standalone 0-token 5-minute watch daemon, 2-error & cost circuit breakers, KR/EU AI disclosure & durable queue hook | `Python` · `KR/EU AI Act` · `RFC 9457` |
 
-### Layer 4 · Open Sourcing & Milestone Settlement
-| Repository | What It Delivers | Stack & Standards | License |
-| :--- | :--- | :--- | :--- |
-| **[`vroker`](https://github.com/Sysruna/vroker)** | Non-custodial `VROKER.md` protocol for `paid`, `volunteer` & `credit` (barter) tasks with pinned `ROLE.md`/`VEST.md` bindings & deterministic evidence release | `Python` · `JSON Schema 2020-12` · `AuthZEN` · `RFC 8785 JCS` | `Apache-2.0` |
-| **[`ereon`](https://github.com/Sysruna/ereon)** | Thin MSA orchestrator & dual-mode UI shell (Mobile chat + PC workspace) unifying standalone Sysruna services via standardized HTTP/MCP manifests | `JSON Schema 2020-12` · `RFC 9457` · `MCP` · `UFQ-ID` | `Apache-2.0` |
-| **[`wayve`](https://github.com/Sysruna/wayve)** | ToS-safe, zero-secret LLM router adapter with `safedok` late binding, failure-hiding UX & pluggable upstream adapters (`Bifrost`/`FreeLLM`/`vLLM Semantic Router`) | `Python` · `OpenAI API` · `MCP` · `RFC 9457` | `Apache-2.0` |
-| **[`kaged`](https://github.com/Sysruna/kaged)** | Fail-closed isolated command/code runner with `argv` guardrails, timeout/fork limits (`EAGAIN` guard) & secret-scrubbed receipts | `Python` · `RLIMIT` · `MCP` · `RFC 9457` | `Apache-2.0` |
-| **[`knokup`](https://github.com/Sysruna/knokup)** | Multi-channel HITL 1-Tap approval & `AES-256-GCM` zero-trace one-shot 2FA/OTP/CAPTCHA broker | `Python` · `AES-256-GCM` · `MCP` · `RFC 9457` | `Apache-2.0` |
-| **[`relaypad`](https://github.com/Sysruna/relaypad)** | Multi-agent relay QA & work board with cross-family team rotations, 10m timeout handoffs, milestones & optimistic-locked docs tree | `Python` · `Kanban` · `MCP` · `RFC 9457` | `Apache-2.0` |
+### Layer 4 · Isolated Execution, Browser, Voice/SIP & HITL
+| Repository | Summary | Standards & Stack |
+| :--- | :--- | :--- |
+| **[`kaged`](https://github.com/Sysruna/kaged)** | Fail-closed isolated `argv` command runner with `gVisor (runsc)` profile, fork/timeout caps & RFC 8785 JCS `v0.2.2` receipt chains | `Python` · `RLIMIT` · `MCP 2026-07-28` |
+| **[`leowser`](https://github.com/Sysruna/leowser)** | Self-hosted privacy-first browser agent with `gVisor` profile, Playwright, optional Tor, zero-token playbooks & safe A2UI | `Python` · `Playwright` · `A2UI` |
+| **[`clearsip`](https://github.com/Sysruna/clearsip)** | Compliant voice/SIP control bridge (`livekit-v1.8` \| `pipecat-ws`) — `010` anti-spoofing, AI disclosure barge-in lock, DTMF scrub & HITL pause | `Python` · `SIP` · `MCP 2026-07-28` |
+| **[`knokup`](https://github.com/Sysruna/knokup)** | Multi-channel 1-Tap HITL approval & `AES-256-GCM` zero-trace one-shot 2FA/OTP/CAPTCHA broker | `Python` · `AES-256-GCM` · `MCP 2026-07-28` |
 
----
-
-## Try Any Block in 30 Seconds
-
-<details>
-<summary><b>1. Validate occupational role governance & export a guarded SKILL.md (rolemd)</b></summary>
-
-```bash
-git clone https://github.com/Sysruna/rolemd.git && cd rolemd
-pip install pyyaml jsonschema
-python3 tools/validator/validate.py
-python3 tools/compiler/compile_role.py   --role roles/global/2-professionals/2512/software-developer/ROLE.md   --industry overlays/industries/L/64/finance-fintech-insurance.overlay.md   --jurisdiction overlays/jurisdictions/kr/2/kr-regulated-general.overlay.md   --format skillmd
-```
-</details>
-
-<details>
-<summary><b>2. Boot an AuthZEN 1.0 + DPoP policy engine & run 2026 CVE adversarial checks (vestmd)</b></summary>
-
-```bash
-git clone https://github.com/Sysruna/vestmd.git && cd vestmd
-pip install cryptography PyYAML jsonschema
-python3 -m unittest discover -s tests -v
-python3 -m vestmd.cli serve --port 8081
-```
-</details>
-
-<details>
-<summary><b>3. Query agent-friendly MCP & API endpoints without hitting WAF walls (agentapis)</b></summary>
-
-```bash
-git clone https://github.com/Sysruna/agentapis.git && cd agentapis
-pip install PyYAML
-python3 -m agentapis.cli query --access official_allowed --mcp
-python3 -m agentapis.cli query --access blocked
-```
-</details>
-
-<details>
-<summary><b>4. Test ML-KEM-768 post-quantum + BLAKE3 one-time agent identifiers (ufq-id)</b></summary>
-
-```bash
-git clone https://github.com/Sysruna/ufq-id.git && cd ufq-id
-cd crates/ufq-id-core && cargo test
-```
-</details>
+### Layer 5 · Fault-Isolated Orchestration, Collaboration & Settlement
+| Repository | Summary | Standards & Stack |
+| :--- | :--- | :--- |
+| **[`ereon`](https://github.com/Sysruna/ereon)** | Thin MSA orchestrator (`v1.2.0`) with per-service 3-state circuit breakers, bulkheads, idempotency cache, graceful degradation & 6-stage AG-UI SSE loop | `Python` · `AG-UI SSE` · `RFC 9457` |
+| **[`syncdok`](https://github.com/Sysruna/syncdok)** | ToS-safe multi-agent docking hub uniting CLI/MCP/BYOK/local agents with `@mention` room & burn-on-read handoff | `Next.js` · `PostgreSQL` · `MCP` |
+| **[`relaypad`](https://github.com/Sysruna/relaypad)** | Multi-agent relay QA & work board with cross-family team rotations, 10m timeout handoffs, milestones & optimistic-locked docs tree | `Python` · `MCP 2026-07-28` · `RFC 9457` |
+| **[`vroker`](https://github.com/Sysruna/vroker)** | Non-custodial `VROKER.md` protocol for `paid`, `volunteer` & `credit` tasks with deterministic evidence release | `Python` · `JSON Schema 2020-12` |
 
 ---
 
-## Interoperable Open Standards & Supply-Chain Integrity
+## Benchmarking & Open-Source Hygiene
 
-All six contract-sharing repositories (`rolemd`, `vestmd`, `agentapis`, `syncdok`, `fromfive`, `vroker`) ship **byte-identical Draft 2020-12 schemas** under `schemas/contracts/` anchored to `https://schemas.sysruna.com/contracts/0.2.2/` and verified on every push via `contracts.lock.json` SHA-256 digests:
-
-- **Authorization & Identity**: `OpenID AuthZEN 1.0` (`200` + `decision: false`), `IETF WIMSE / AIMS`, `RFC 9449 DPoP`, `FIPS 203 (ML-KEM-768)`, `BLAKE3`, `XChaCha20-Poly1305`, `RFC 9457 Problem Details`
-- **Agent Ecosystem**: `MCP (Model Context Protocol)`, `SKILL.md`, `AGENTS.md`, `x402 v2` (`CAIP-2` + `PAYMENT-SIGNATURE`)
-- **Taxonomies & Compliance**: `ISCO-08`, `ISIC Rev. 5`, `EU AI Act Article 50` disclosures, `RFC 8785 (JCS)` canonical digests
-- **Open-Source Hygiene**: `REUSE / SPDX`, `DCO 1.1` (`git commit -s`), `OIDC Trusted Publishing`, published `72-hour DISPUTES.md` SLA, and secret/anti-leak CI gates
-
----
-
-## AI Search & Documentation Index (`llms.txt`)
-
-Machine-readable indexes conforming to the [`llmstxt.org`](https://llmstxt.org/) standard are published across the organization so AI coding assistants and search engines cite exact specs:
-
-- **Master Stack Index**: [`profile/llms.txt`](./llms.txt)
-- **Per-Repository `llms.txt`**: [`ufq-id`](https://github.com/Sysruna/ufq-id/blob/main/llms.txt) · [`rolemd`](https://github.com/Sysruna/rolemd/blob/main/llms.txt) · [`vestmd`](https://github.com/Sysruna/vestmd/blob/main/llms.txt) · [`agentapis`](https://github.com/Sysruna/agentapis/blob/main/llms.txt) · [`syncdok`](https://github.com/Sysruna/syncdok/blob/main/llms.txt) · [`fromfive`](https://github.com/Sysruna/fromfive/blob/main/llms.txt) · [`vroker`](https://github.com/Sysruna/vroker/blob/main/llms.txt) · [`leowser`](https://github.com/Sysruna/leowser/blob/main/llms.txt) · [`safedok`](https://github.com/Sysruna/safedok/blob/main/llms.txt) · [`ereon`](https://github.com/Sysruna/ereon/blob/main/llms.txt) · [`wayve`](https://github.com/Sysruna/wayve/blob/main/llms.txt) · [`kaged`](https://github.com/Sysruna/kaged/blob/main/llms.txt) · [`knokup`](https://github.com/Sysruna/knokup/blob/main/llms.txt) · [`relaypad`](https://github.com/Sysruna/relaypad/blob/main/llms.txt)
-
----
-
-<p align="center">
-  <a href="https://www.sysruna.com">sysruna.com</a> &nbsp;·&nbsp; <a href="mailto:space@sysruna.com">space@sysruna.com</a> &nbsp;·&nbsp; Contributions welcome under <a href="https://developercertificate.org/">DCO 1.1</a> (<code>git commit -s</code>)
-</p>
-
-### Stack Architecture (1-Line Map)
-
-`ufq-id` (identity ratchet) + `safedok` (zero-disk shared vault) → `rolemd` (who) → `vestmd` (what/when JIT) → `fromfive` / `syncdok` / `leowser` (execution, docking & browser) → `vroker` (broker protocol) → `agentapis` (verified tool/API catalog)
+- **OSS Benchmarking Log**: [`docs/OSS_BENCHMARKS.md`](https://github.com/Sysruna/.github/blob/main/docs/OSS_BENCHMARKS.md)
+- **AI Search & Index**: [`llms.txt`](./llms.txt)
+- **Shared Contracts (`v0.2.2`)**: All 18 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
+- **Contributions**: Require DCO 1.1 sign-off (`git commit -s`) under `Apache-2.0`. Contact: [`space@sysruna.com`](mailto:space@sysruna.com) · Website: [`www.sysruna.com`](https://www.sysruna.com)

@@ -1,46 +1,39 @@
 # Sysruna
 
-> Open-source security protocols, role specifications, and standalone building blocks for autonomous AI agents. Zero vendor lock-in; Apache-2.0 / CC-BY-4.0 / CC0-1.0 licensed.
+> Agent-Native Control Plane & 18 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
 
-Sysruna builds composable, vendor-neutral infrastructure for AI agents across four layers: post-quantum ephemeral identity (`ufq-id`), role governance (`rolemd`, `vestmd`, `agentapis`), multi-agent coordination and personal runtime (`syncdok`, `fromfive`), and verifiable task settlement (`vroker`). Six repositories share byte-identical Draft 2020-12 JSON Schema contracts (`v0.2.2`, anchored at `https://schemas.sysruna.com/contracts/0.2.2/`).
+## Repositories (18 Code & Spec Modules)
 
-## Repositories
+- [ufq-id](https://github.com/Sysruna/ufq-id): Post-quantum ML-KEM-768 TOFU onboarding, BLAKE3 rotating one-time identifiers, /v1/resync MAX_COUNTER_DRIFT, and Redis Lua CAS gateway.
+- [safedok](https://github.com/Sysruna/safedok): Self-hosted zero-disk RBAC-gated shared encrypted vault (AES-256-GCM, TOTP 2FA unlock, D-7/D-1 expiry webhooks, MCP 2026-07-28).
+- [sigpass](https://github.com/Sysruna/sigpass): Open agent identity, Poppy 1.0 pairwise unlinkable session, A2A v1.0.1 JWS Agent Card signer/verifier, and MCP 2026-07-28 OAuth 2.1 bridge.
+- [rolemd](https://github.com/Sysruna/rolemd): Portable ROLE.md job & guardrail specification (ISCO-08 / ISIC Rev. 5) with monotonic compiler and SKILL.md export.
+- [vestmd](https://github.com/Sysruna/vestmd): VEST.md JIT least-privilege authorization engine, OpenID AuthZEN 1.0 discovery/batch PDP, RFC 9449 DPoP, and cascade revocation.
+- [agentapis](https://github.com/Sysruna/agentapis): Machine-readable registry of 92+ ToS-verified APIs, MCP servers, and x402 v2 endpoints.
+- [toolskim](https://github.com/Sysruna/toolskim): Hybrid BM25 + multilingual vector + RRF (k=60) Tool RAG, per-caller allow-list filter, rug-pull schema-pin verifier, and 100-line context slicer.
+- [memseal](https://github.com/Sysruna/memseal): Korean-native, pre-memory PII-gated, bi-temporal hierarchical memory engine with fact superseding, provenance ACL, and v0.2.2 revocation receipts.
+- [wayve](https://github.com/Sysruna/wayve): ToS-safe, zero-secret LLM policy, SAAR sticky KV cache-affinity & cost shim (Bifrost / vLLM Semantic Router / agentgateway / FreeLLM / BYOK / Local).
+- [fromfive](https://github.com/Sysruna/fromfive): Standalone 0-token 5-minute watch daemon, 2-error & cost circuit breakers, KR/EU AI disclosure headers, and durable queue hook.
+- [kaged](https://github.com/Sysruna/kaged): Fail-closed isolated argv command runner with gVisor (runsc) profile, fork/timeout caps, and RFC 8785 JCS v0.2.2 receipt chains.
+- [leowser](https://github.com/Sysruna/leowser): Self-hosted privacy-first browser agent with gVisor profile, Playwright, optional Tor, zero-token playbooks, PII redaction, and safe A2UI.
+- [clearsip](https://github.com/Sysruna/clearsip): Compliant voice & SIP control bridge (LiveKit v1.8 & Pipecat WS) with 010 anti-spoofing, AI disclosure barge-in lock, DTMF scrub, and HITL pause.
+- [knokup](https://github.com/Sysruna/knokup): Multi-channel 1-Tap HITL approval and AES-256-GCM zero-trace one-shot 2FA/OTP/CAPTCHA broker.
+- [ereon](https://github.com/Sysruna/ereon): Fault-isolated thin MSA orchestrator (v1.2.0) with 3-state circuit breakers, bulkheads, idempotency cache, graceful degradation, and 6-stage AG-UI SSE loop.
+- [syncdok](https://github.com/Sysruna/syncdok): ToS-safe multi-agent docking hub uniting CLI/MCP/BYOK/local agents with @mention room and burn-on-read handoff.
+- [relaypad](https://github.com/Sysruna/relaypad): Multi-agent relay QA & work board backend with cross-family team rotations, 10m timeout handoffs, milestones, and shared docs tree.
+- [vroker](https://github.com/Sysruna/vroker): Non-custodial VROKER.md protocol for paid, volunteer, and credit milestone escrow with deterministic evidence release.
 
-- [ufq-id](https://github.com/Sysruna/ufq-id): Post-quantum ephemeral agent identity (`ML-KEM-768` TOFU, `BLAKE3` `ufq1_` ratchet, `XChaCha20-Poly1305` E2EE, Redis Lua CAS gateway). Rust core, TypeScript SDK, Python binding.
-- [rolemd](https://github.com/Sysruna/rolemd): Open `ROLE.md` job & guardrail specification aligned to `ISCO-08` and `ISIC Rev. 5`, with monotonic merge compiler and `SKILL.md` / `AGENTS.md` export.
-- [vestmd](https://github.com/Sysruna/vestmd): `VEST.md` JIT least-privilege delegation, `OpenID AuthZEN 1.0` PDP adapter, `IETF WIMSE` / `RFC 9449 DPoP`, confused-deputy AST/DNS/Git/argv parameter guards, and O(1) Redis cascade revocation.
-- [agentapis](https://github.com/Sysruna/agentapis): Machine-readable registry of 92+ public APIs, MCP servers, and x402 v2 payment endpoints (`official_allowed`, `api_only`, `conditional`, `blocked` + compliant alternatives).
-- [syncdok](https://github.com/Sysruna/syncdok): Self-hostable, ToS-safe multi-agent docking hub uniting CLI tools, MCP tools, cloud BYOK APIs, and local models with one owner via invite auth, unified room, and one-time ephemeral handoff.
-- [fromfive](https://github.com/Sysruna/fromfive): Standalone open-source personal AI staff with 0-token `GET /v2/pulse` watcher, cost circuit breakers (`max_turns`, `max_tokens`, `daily_cost_cap_usd`), loopback security, and EU AI Act Art. 50 outbound notices.
-- [vroker](https://github.com/Sysruna/vroker): Open `VROKER.md` protocol for non-custodial agent task sourcing (`paid`, `volunteer`, `credit` barter) and deterministic evidence-gated milestone escrow.
+## Shared Contracts (`v0.2.2`) & Docs
 
-## Shared Contracts (`v0.2.2`)
-
-- [identifier.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/identifier.schema.json): Canonical `urn:x-sysruna:...` identifier and SHA-256 digest pin.
-- [schema-pin.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/schema-pin.schema.json): RFC 8785 JCS schema version & digest pin.
-- [authzen-decision.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/authzen-decision.schema.json): OpenID AuthZEN 1.0 decision envelope (`HTTP 200` + `decision: false` on denial).
-- [problem.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/problem.schema.json): RFC 9457 `application/problem+json` error with `retryable` and `trace_id`.
-- [receipt.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/receipt.schema.json): Unified execution/revocation/settlement receipt (`receipt_version: "0.2.2"`).
-
-## Per-Repository AI Indexes
-
-- [ufq-id llms.txt](https://github.com/Sysruna/ufq-id/blob/main/llms.txt)
-- [rolemd llms.txt](https://github.com/Sysruna/rolemd/blob/main/llms.txt)
-- [vestmd llms.txt](https://github.com/Sysruna/vestmd/blob/main/llms.txt)
-- [agentapis llms.txt](https://github.com/Sysruna/agentapis/blob/main/llms.txt)
-- [syncdok llms.txt](https://github.com/Sysruna/syncdok/blob/main/llms.txt)
-- [fromfive llms.txt](https://github.com/Sysruna/fromfive/blob/main/llms.txt)
-- [vroker llms.txt](https://github.com/Sysruna/vroker/blob/main/llms.txt)
+- [identifier.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/identifier.schema.json)
+- [schema-pin.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/schema-pin.schema.json)
+- [authzen-decision.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/authzen-decision.schema.json)
+- [problem.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/problem.schema.json)
+- [receipt.schema.json](https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/receipt.schema.json)
+- [OSS Benchmarks](https://github.com/Sysruna/.github/blob/main/docs/OSS_BENCHMARKS.md)
 
 ## Links & Contact
 
-- Canonical website: https://www.sysruna.com
-- GitHub organization: https://github.com/Sysruna
-- Contact email: space@sysruna.com
-- [leowser](https://github.com/Sysruna/leowser): Self-hosted, privacy-first browser agent with Playwright, optional Tor SOCKS5 routing, zero-token JSON playbooks, PII redaction, and safe A2UI output.
-- [safedok](https://github.com/Sysruna/safedok): Self-hosted, zero-disk, RBAC-gated shared encrypted vault with AES-256-GCM, TOTP 2FA unlock, UFQ-ID auth hooks, D-7/D-1 expiry webhooks, and MCP/HTTP delivery.
-- [ereon](https://github.com/Sysruna/ereon): Thin open-source MSA orchestrator and dual-mode UI shell composing standalone Sysruna AI agent services over standardized HTTP/MCP contracts.
-- [wayve](https://github.com/Sysruna/wayve): ToS-safe, zero-secret LLM router adapter with safedok late binding and pluggable upstreams (Bifrost / vLLM Semantic Router / agentgateway / FreeLLM).
-- [kaged](https://github.com/Sysruna/kaged): Minimal, fail-closed isolated command and code execution runner with argv guardrails, resource/fork limits, and secret-scrubbed receipts.
-- [knokup](https://github.com/Sysruna/knokup): Multi-channel HITL 1-Tap approval and AES-256-GCM zero-trace one-shot 2FA/OTP/CAPTCHA broker.
-- [relaypad](https://github.com/Sysruna/relaypad): Multi-agent relay QA and work board backend with cross-family team rotations, timeout handoffs, milestones, and shared docs tree.
+- Homepage: https://www.sysruna.com
+- Organization: https://github.com/Sysruna
+- Contact: space@sysruna.com
