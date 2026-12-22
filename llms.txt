@@ -40,7 +40,7 @@ Sysruna builds composable, vendor-neutral infrastructure for AI agents across fo
 - [leowser](https://github.com/Sysruna/leowser): Self-hosted, privacy-first browser agent with Playwright, optional Tor SOCKS5 routing, zero-token JSON playbooks, PII redaction, and safe A2UI output.
 - [safedok](https://github.com/Sysruna/safedok): Self-hosted, zero-disk, RBAC-gated shared encrypted vault with AES-256-GCM, TOTP 2FA unlock, UFQ-ID auth hooks, D-7/D-1 expiry webhooks, and MCP/HTTP delivery.
 - [ereon](https://github.com/Sysruna/ereon): Thin open-source MSA orchestrator and dual-mode UI shell composing standalone Sysruna AI agent services over standardized HTTP/MCP contracts.
-- [wayve](https://github.com/Sysruna/wayve): ToS-safe, zero-secret LLM router adapter with safedok late binding and pluggable upstreams (OmniRoute/FreeLLM/LiteLLM).
+- [wayve](https://github.com/Sysruna/wayve): ToS-safe, zero-secret LLM router adapter with safedok late binding and pluggable upstreams (Bifrost / vLLM Semantic Router / agentgateway / FreeLLM).
 - [kaged](https://github.com/Sysruna/kaged): Minimal, fail-closed isolated command and code execution runner with argv guardrails, resource/fork limits, and secret-scrubbed receipts.
 - [knokup](https://github.com/Sysruna/knokup): Multi-channel HITL 1-Tap approval and AES-256-GCM zero-trace one-shot 2FA/OTP/CAPTCHA broker.
 - [relaypad](https://github.com/Sysruna/relaypad): Multi-agent relay QA and work board backend with cross-family team rotations, timeout handoffs, milestones, and shared docs tree.
