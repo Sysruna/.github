@@ -38,3 +38,9 @@
 - Organization: https://github.com/Sysruna
 - Contact: space@sysruna.com
 - https://github.com/Sysruna/brefin — Unified one-way notification & alert deduplication hub (SMTP/Telegram/Web Push/Webhook, safedok late binding, Apache-2.0)
+
+
+## RFC-001 (v2) — Dual-Mode UX & Cross-Room Share Protocol
+- Spec: https://github.com/Sysruna/.github/blob/main/docs/RFC-001-DUAL-MODE-UX.md
+- Wire schemas (v0.3.0, base contracts v0.2.2 unchanged): room, read-receipt, memory-entry, share-approval, theme-manifest
+- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.2.0

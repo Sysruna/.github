@@ -25,3 +25,7 @@
 - [syncdok](https://github.com/Sysruna/syncdok/blob/main/llms.txt)
 - [relaypad](https://github.com/Sysruna/relaypad/blob/main/llms.txt)
 - [vroker](https://github.com/Sysruna/vroker/blob/main/llms.txt)
+
+## RFC-001 (v2) — Dual-Mode UX & Cross-Room Share Protocol
+- Spec: https://github.com/Sysruna/.github/blob/main/docs/RFC-001-DUAL-MODE-UX.md
+- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.2.0

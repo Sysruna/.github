@@ -104,3 +104,13 @@ flowchart LR
 - **AI Search & Index**: [`llms.txt`](./llms.txt)
 - **Shared Contracts (`v0.2.2`)**: All 18 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
 - **Contributions**: Require DCO 1.1 sign-off (`git commit -s`) under `Apache-2.0`. Contact: [`space@sysruna.com`](mailto:space@sysruna.com) · Website: [`www.sysruna.com`](https://www.sysruna.com)
+
+## Dual-Mode UX & Cross-Room Security — RFC-001 (v2)
+
+All Sysruna core services now ship **RFC-001 (v2)** (`v0.3.0` wire schemas locked across all 19 code/spec repositories; base contracts locked at `v0.2.2`):
+
+- **4-Stage Modular Themes (`EreOn v1.3.0`)**: instant switching between `minimal-assistant` (single timeline), `classic-messenger` (split pane), and `retro-buddy` (1st-gen buddy popup) over one headless store.
+- **Multi-Room & Read Receipts (`syncdok v0.3.0`)**: automatic `is_private_only` / `owner_present` protection flags, 3-mode group routing (`orchestrator` / `mention_only` / `router_classified`), `max_agent_hops=3`, and `context_loaded`-gated unread counters.
+- **Zero-Leak Cross-Room Sharing (`memseal` + `vestmd` + `knokup` + `brefin v0.3.0`)**: mandatory JCS-bound owner approval for external or owner-absent rooms, artifact subset selection, single-use `409` replay protection, and zero-leak notifications.
+- **One-Click Friend Onboarding (`sigpass v0.3.0` + `rolemd v1.2.0` + `ereon v1.3.0`)**: atomic `POST /v1/friends/onboard` verification, role compilation, minimal policy binding, and DM creation.
+- Full specification: [`docs/RFC-001-DUAL-MODE-UX.md`](https://github.com/Sysruna/.github/blob/main/docs/RFC-001-DUAL-MODE-UX.md)
