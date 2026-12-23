@@ -86,7 +86,7 @@ flowchart LR
 | **[`kaged`](https://github.com/Sysruna/kaged)** | Fail-closed isolated `argv` command runner with `gVisor (runsc)` profile, fork/timeout caps & RFC 8785 JCS `v0.2.2` receipt chains | `Python` · `RLIMIT` · `MCP 2026-07-28` |
 | **[`leowser`](https://github.com/Sysruna/leowser)** | Self-hosted privacy-first browser agent with `gVisor` profile, Playwright, optional Tor, zero-token playbooks & safe A2UI | `Python` · `Playwright` · `A2UI` |
 | **[`clearsip`](https://github.com/Sysruna/clearsip)** | Compliant voice/SIP control bridge (`livekit-v1.8` \| `pipecat-ws`) — `010` anti-spoofing, AI disclosure barge-in lock, DTMF scrub & HITL pause | `Python` · `SIP` · `MCP 2026-07-28` |
-| **[`knokup`](https://github.com/Sysruna/knokup)** | Multi-channel 1-Tap HITL approval & `AES-256-GCM` zero-trace one-shot 2FA/OTP/CAPTCHA broker | `Python` · `AES-256-GCM` · `MCP 2026-07-28` |
+| **[`knokup`](https://github.com/Sysruna/knokup) · [`brefin`](https://github.com/Sysruna/brefin)** | Multi-channel 1-Tap HITL approval & `AES-256-GCM` zero-trace one-shot 2FA/OTP/CAPTCHA broker | `Python` · `AES-256-GCM` · `MCP 2026-07-28` |
 
 ### Layer 5 · Fault-Isolated Orchestration, Collaboration & Settlement
 | Repository | Summary | Standards & Stack |
