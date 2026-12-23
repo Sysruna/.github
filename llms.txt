@@ -37,3 +37,4 @@
 - Homepage: https://www.sysruna.com
 - Organization: https://github.com/Sysruna
 - Contact: space@sysruna.com
+- https://github.com/Sysruna/brefin — Unified one-way notification & alert deduplication hub (SMTP/Telegram/Web Push/Webhook, safedok late binding, Apache-2.0)
