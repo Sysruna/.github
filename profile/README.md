@@ -5,16 +5,16 @@
 <p align="center">
   <a href="https://www.sysruna.com"><img src="https://img.shields.io/badge/Website-sysruna.com-0ea5e9?style=flat-square&logo=googlechrome&logoColor=white" alt="Website" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Index-llms.txt-22d3ee?style=flat-square" alt="llms.txt" /></a>
-  <a href="https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/contracts.lock.json"><img src="https://img.shields.io/badge/Shared%20Contracts-v0.2.2%20(Draft%202020--12)-6366f1?style=flat-square" alt="Shared Contracts v0.2.2" /></a>
+  <a href="https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/contracts.lock.json"><img src="https://img.shields.io/badge/Shared%20Contracts-v0.2.2%20%C2%B7%20Wire%20v0.3.0-6366f1?style=flat-square" alt="Shared Contracts v0.2.2 / Wire v0.3.0" /></a>
   <a href="https://github.com/Sysruna"><img src="https://img.shields.io/badge/Protocols-MCP%202026--07--28%20%C2%B7%20A2A%201.0.1%20%C2%B7%20AuthZEN%201.0%20%C2%B7%20Poppy%201.0-10b981?style=flat-square" alt="Open Protocols" /></a>
   <a href="mailto:space@sysruna.com"><img src="https://img.shields.io/badge/Contact-space%40sysruna.com-334155?style=flat-square" alt="Contact" /></a>
 </p>
 
 <h3 align="center">Agent-Native Control Plane. Zero Lock-In. Standalone-First.</h3>
 
-**Sysruna** publishes **18 Apache-2.0 open-source building blocks** across identity, vaulting, governance, tool discovery, bi-temporal memory, LLM policy routing, isolated execution, compliant voice/SIP, HITL approvals, fault-isolated MSA orchestration, and non-custodial settlement.
+**Sysruna** publishes **19 Apache-2.0 open-source building blocks** across identity, vaulting, governance, tool discovery, bi-temporal memory, LLM policy routing, isolated execution, compliant voice/SIP, HITL approvals, fault-isolated MSA orchestration, and non-custodial settlement.
 
-> Every repository runs **100% standalone** and shares **byte-identical Draft 2020-12 JSON Schema contracts (`v0.2.2`)**, stateless **MCP `2026-07-28`** discovery (`/.well-known/oauth-protected-resource` + `server/discover`), and RFC 9457 `problem.schema.json` typed errors (`retryable`, `trace_id`).
+> Every repository runs **100% standalone** and shares **byte-identical Draft 2020-12 JSON Schema contracts (`v0.2.2` base / `v0.3.0` wire)**, stateless **MCP `2026-07-28`** discovery (`/.well-known/oauth-protected-resource` + `server/discover`), and RFC 9457 `problem.schema.json` typed errors (`retryable`, `trace_id`).
 
 ---
 
@@ -43,6 +43,7 @@ flowchart LR
     LEO["leowser\nPlaywright · A2UI"]
     SIP["clearsip\nLiveKit / Pipecat · 010 Block"]
     KNK["knokup\n1-Tap HITL · OTP"]
+    BRF["brefin\nAlert Dedup · Zero-Leak"]
   end
   subgraph L5["5 · Orchestration & Settlement"]
     ERE["ereon\nCircuit Breakers · AG-UI"]
@@ -56,7 +57,7 @@ flowchart LR
 
 ---
 
-## All 18 Repositories at a Glance (`Apache-2.0`)
+## All 19 Repositories at a Glance (`Apache-2.0`)
 
 ### Layer 1 · Identity, Delegation & Secrets
 | Repository | Summary | Standards & Stack |
@@ -86,12 +87,13 @@ flowchart LR
 | **[`kaged`](https://github.com/Sysruna/kaged)** | Fail-closed isolated `argv` command runner with `gVisor (runsc)` profile, fork/timeout caps & RFC 8785 JCS `v0.2.2` receipt chains | `Python` · `RLIMIT` · `MCP 2026-07-28` |
 | **[`leowser`](https://github.com/Sysruna/leowser)** | Self-hosted privacy-first browser agent with `gVisor` profile, Playwright, optional Tor, zero-token playbooks & safe A2UI | `Python` · `Playwright` · `A2UI` |
 | **[`clearsip`](https://github.com/Sysruna/clearsip)** | Compliant voice/SIP control bridge (`livekit-v1.8` \| `pipecat-ws`) — `010` anti-spoofing, AI disclosure barge-in lock, DTMF scrub & HITL pause | `Python` · `SIP` · `MCP 2026-07-28` |
-| **[`knokup`](https://github.com/Sysruna/knokup) · [`brefin`](https://github.com/Sysruna/brefin)** | Multi-channel 1-Tap HITL approval & `AES-256-GCM` zero-trace one-shot 2FA/OTP/CAPTCHA broker | `Python` · `AES-256-GCM` · `MCP 2026-07-28` |
+| **[`knokup`](https://github.com/Sysruna/knokup)** | Multi-channel 1-Tap HITL approval, `AES-256-GCM` zero-trace OTP/2FA/CAPTCHA & RFC-001 share approval (`v0.3.0`) | `Python` · `AES-256-GCM` · `MCP 2026-07-28` |
+| **[`brefin`](https://github.com/Sysruna/brefin)** | One-way alert ingestion (RSS, webhook, SMTP, Telegram, Web Push), SHA-256 dedup, quiet hours & zero-leak share notices (`v0.3.0`) | `Python` · `FastAPI` · `MCP 2026-07-28` |
 
 ### Layer 5 · Fault-Isolated Orchestration, Collaboration & Settlement
 | Repository | Summary | Standards & Stack |
 | :--- | :--- | :--- |
-| **[`ereon`](https://github.com/Sysruna/ereon)** | Thin MSA orchestrator (`v1.2.0`) with per-service 3-state circuit breakers, bulkheads, idempotency cache, graceful degradation & 6-stage AG-UI SSE loop | `Python` · `AG-UI SSE` · `RFC 9457` |
+| **[`ereon`](https://github.com/Sysruna/ereon)** | Thin MSA orchestrator (`v1.3.0`) with 4-stage modular themes with per-service 3-state circuit breakers, bulkheads, idempotency cache, graceful degradation & 6-stage AG-UI SSE loop | `Python` · `AG-UI SSE` · `RFC 9457` |
 | **[`syncdok`](https://github.com/Sysruna/syncdok)** | ToS-safe multi-agent docking hub uniting CLI/MCP/BYOK/local agents with `@mention` room & burn-on-read handoff | `Next.js` · `PostgreSQL` · `MCP` |
 | **[`relaypad`](https://github.com/Sysruna/relaypad)** | Multi-agent relay QA & work board with cross-family team rotations, 10m timeout handoffs, milestones & optimistic-locked docs tree | `Python` · `MCP 2026-07-28` · `RFC 9457` |
 | **[`vroker`](https://github.com/Sysruna/vroker)** | Non-custodial `VROKER.md` protocol for `paid`, `volunteer` & `credit` tasks with deterministic evidence release | `Python` · `JSON Schema 2020-12` |
@@ -102,7 +104,7 @@ flowchart LR
 
 - **OSS Benchmarking Log**: [`docs/OSS_BENCHMARKS.md`](https://github.com/Sysruna/.github/blob/main/docs/OSS_BENCHMARKS.md)
 - **AI Search & Index**: [`llms.txt`](./llms.txt)
-- **Shared Contracts (`v0.2.2`)**: All 18 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
+- **Shared Contracts (`v0.2.2` base / `v0.3.0` wire)**: All 19 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
 - **Contributions**: Require DCO 1.1 sign-off (`git commit -s`) under `Apache-2.0`. Contact: [`space@sysruna.com`](mailto:space@sysruna.com) · Website: [`www.sysruna.com`](https://www.sysruna.com)
 
 ## Dual-Mode UX & Cross-Room Security — RFC-001 (v2)
