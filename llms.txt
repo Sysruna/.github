@@ -1,15 +1,15 @@
 # Sysruna
 
-> Agent-Native Control Plane & 18 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
+> Agent-Native Control Plane & 19 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
 
-## Repositories (18 Code & Spec Modules)
+## Repositories (19 Code & Spec Modules)
 
 - [ufq-id](https://github.com/Sysruna/ufq-id): Post-quantum ML-KEM-768 TOFU onboarding, BLAKE3 rotating one-time identifiers, /v1/resync MAX_COUNTER_DRIFT, and Redis Lua CAS gateway.
 - [safedok](https://github.com/Sysruna/safedok): Self-hosted zero-disk RBAC-gated shared encrypted vault (AES-256-GCM, TOTP 2FA unlock, D-7/D-1 expiry webhooks, MCP 2026-07-28).
 - [sigpass](https://github.com/Sysruna/sigpass): Open agent identity, Poppy 1.0 pairwise unlinkable session, A2A v1.0.1 JWS Agent Card signer/verifier, and MCP 2026-07-28 OAuth 2.1 bridge.
 - [rolemd](https://github.com/Sysruna/rolemd): Portable ROLE.md job & guardrail specification (ISCO-08 / ISIC Rev. 5) with monotonic compiler and SKILL.md export.
 - [vestmd](https://github.com/Sysruna/vestmd): VEST.md JIT least-privilege authorization engine, OpenID AuthZEN 1.0 discovery/batch PDP, RFC 9449 DPoP, and cascade revocation.
-- [agentapis](https://github.com/Sysruna/agentapis): Machine-readable registry of 92+ ToS-verified APIs, MCP servers, and x402 v2 endpoints.
+- [agentapis](https://github.com/Sysruna/agentapis): Machine-readable registry of 108 ToS-verified APIs, MCP servers, and x402 v2 endpoints.
 - [toolskim](https://github.com/Sysruna/toolskim): Hybrid BM25 + multilingual vector + RRF (k=60) Tool RAG, per-caller allow-list filter, rug-pull schema-pin verifier, and 100-line context slicer.
 - [memseal](https://github.com/Sysruna/memseal): Korean-native, pre-memory PII-gated, bi-temporal hierarchical memory engine with fact superseding, provenance ACL, and v0.2.2 revocation receipts.
 - [wayve](https://github.com/Sysruna/wayve): ToS-safe, zero-secret LLM policy, SAAR sticky KV cache-affinity & cost shim (Bifrost / vLLM Semantic Router / agentgateway / FreeLLM / BYOK / Local).
@@ -43,4 +43,4 @@
 ## RFC-001 (v2) — Dual-Mode UX & Cross-Room Share Protocol
 - Spec: https://github.com/Sysruna/.github/blob/main/docs/RFC-001-DUAL-MODE-UX.md
 - Wire schemas (v0.3.0, base contracts v0.2.2 unchanged): room, read-receipt, memory-entry, share-approval, theme-manifest
-- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.2.0
+- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.3.0
