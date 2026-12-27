@@ -71,7 +71,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | **[`rolemd`](https://github.com/Sysruna/rolemd)** | Portable `ROLE.md` job profiles (`ISCO-08` / `ISIC Rev. 5`) with monotonic compliance compiler | `Python` · `YAML` · `SKILL.md` |
 | **[`vestmd`](https://github.com/Sysruna/vestmd)** | JIT least-privilege engine, OpenID AuthZEN 1.0 discovery/batch PDP, RFC 9449 DPoP & cascade revocation | `Python` · `AuthZEN 1.0` · `Redis Lua` |
-| **[`agentapis`](https://github.com/Sysruna/agentapis)** | Machine-readable registry of 92+ ToS-verified APIs, MCP servers & x402 v2 endpoints | `Python` · `YAML` · `x402 v2` |
+| **[`agentapis`](https://github.com/Sysruna/agentapis)** | Machine-readable registry of 108 ToS-verified APIs, MCP servers & x402 v2 endpoints | `Python` · `YAML` · `x402 v2` |
 | **[`toolskim`](https://github.com/Sysruna/toolskim)** | Hybrid BM25 + multilingual vector + RRF (`k=60`) Tool RAG (`>=80%` compression), allow-list filter, rug-pull schema-pin verifier & 100-line slicer | `Python` · `BM25/RRF` · `MCP 2026-07-28` |
 
 ### Layer 3 · Memory, Routing & Rhythm Runtime
@@ -114,5 +114,5 @@ All Sysruna core services now ship **RFC-001 (v2)** (`v0.3.0` wire schemas locke
 - **4-Stage Modular Themes (`EreOn v1.3.0`)**: instant switching between `minimal-assistant` (single timeline), `classic-messenger` (split pane), and `retro-buddy` (1st-gen buddy popup) over one headless store.
 - **Multi-Room & Read Receipts (`syncdok v0.3.0`)**: automatic `is_private_only` / `owner_present` protection flags, 3-mode group routing (`orchestrator` / `mention_only` / `router_classified`), `max_agent_hops=3`, and `context_loaded`-gated unread counters.
 - **Zero-Leak Cross-Room Sharing (`memseal` + `vestmd` + `knokup` + `brefin v0.3.0`)**: mandatory JCS-bound owner approval for external or owner-absent rooms, artifact subset selection, single-use `409` replay protection, and zero-leak notifications.
-- **One-Click Friend Onboarding (`sigpass v0.3.0` + `rolemd v1.2.0` + `ereon v1.3.0`)**: atomic `POST /v1/friends/onboard` verification, role compilation, minimal policy binding, and DM creation.
+- **One-Click Friend Onboarding (`sigpass v0.3.0` + `rolemd v1.3.0` + `ereon v1.3.0`)**: atomic `POST /v1/friends/onboard` verification, role compilation, minimal policy binding, and DM creation.
 - Full specification: [`docs/RFC-001-DUAL-MODE-UX.md`](https://github.com/Sysruna/.github/blob/main/docs/RFC-001-DUAL-MODE-UX.md)
