@@ -12,7 +12,7 @@
 
 <h3 align="center">Agent-Native Control Plane. Zero Lock-In. Standalone-First.</h3>
 
-**Sysruna** publishes **19 Apache-2.0 open-source building blocks** across identity, vaulting, governance, tool discovery, bi-temporal memory, LLM policy routing, isolated execution, compliant voice/SIP, HITL approvals, fault-isolated MSA orchestration, and non-custodial settlement.
+**Sysruna** publishes **20 Apache-2.0 open-source building blocks** across identity, vaulting, governance, tool discovery, bi-temporal memory, LLM policy routing, isolated execution, compliant voice/SIP, HITL approvals, fault-isolated MSA orchestration, and non-custodial settlement.
 
 > Every repository runs **100% standalone** and shares **byte-identical Draft 2020-12 JSON Schema contracts (`v0.2.2` base / `v0.3.0` wire)**, stateless **MCP `2026-07-28`** discovery (`/.well-known/oauth-protected-resource` + `server/discover`), and RFC 9457 `problem.schema.json` typed errors (`retryable`, `trace_id`).
 
@@ -32,6 +32,7 @@ flowchart LR
     VEST["vestmd\nAuthZEN 1.0 · DPoP"]
     APIS["agentapis\nToS-Verified Registry"]
     SKIM["toolskim\nBM25+Vec RRF · Pin Guard"]
+    GORI["gorigate\nFail-Closed · Forensic Hold"]
   end
   subgraph L3["3 · Memory & Routing"]
     MEM["memseal\nPII Gate · Bi-Temporal"]
@@ -57,7 +58,7 @@ flowchart LR
 
 ---
 
-## All 19 Repositories at a Glance (`Apache-2.0`)
+## All 20 Repositories at a Glance (`Apache-2.0`)
 
 ### Layer 1 · Identity, Delegation & Secrets
 | Repository | Summary | Standards & Stack |
@@ -73,6 +74,7 @@ flowchart LR
 | **[`vestmd`](https://github.com/Sysruna/vestmd)** | JIT least-privilege engine, OpenID AuthZEN 1.0 discovery/batch PDP, RFC 9449 DPoP & cascade revocation | `Python` · `AuthZEN 1.0` · `Redis Lua` |
 | **[`agentapis`](https://github.com/Sysruna/agentapis)** | Machine-readable registry of 108 ToS-verified APIs, MCP servers & x402 v2 endpoints | `Python` · `YAML` · `x402 v2` |
 | **[`toolskim`](https://github.com/Sysruna/toolskim)** | Hybrid BM25 + multilingual vector + RRF (`k=60`) Tool RAG (`>=80%` compression), allow-list filter, rug-pull schema-pin verifier & 100-line slicer | `Python` · `BM25/RRF` · `MCP 2026-07-28` |
+| **[`gorigate`](https://github.com/Sysruna/gorigate)** | Dual-plane provenance-grounded runtime security & non-destructive forensic containment sidecar (~195 MB RSS, Fail-Closed OWASP ACS, `checkpoint_only`, `L0` `dry_run` default) | `Rust` · `OCSF/OTel` · `MCP 2026-07-28` |
 
 ### Layer 3 · Memory, Routing & Rhythm Runtime
 | Repository | Summary | Standards & Stack |
@@ -104,12 +106,12 @@ flowchart LR
 
 - **OSS Benchmarking Log**: [`docs/OSS_BENCHMARKS.md`](https://github.com/Sysruna/.github/blob/main/docs/OSS_BENCHMARKS.md)
 - **AI Search & Index**: [`llms.txt`](./llms.txt)
-- **Shared Contracts (`v0.2.2` base / `v0.3.0` wire)**: All 19 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
+- **Shared Contracts (`v0.2.2` base / `v0.3.0` wire)**: All 20 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
 - **Contributions**: Require DCO 1.1 sign-off (`git commit -s`) under `Apache-2.0`. Contact: [`space@sysruna.com`](mailto:space@sysruna.com) · Website: [`www.sysruna.com`](https://www.sysruna.com)
 
 ## Dual-Mode UX & Cross-Room Security — RFC-001 (v2)
 
-All Sysruna core services now ship **RFC-001 (v2)** (`v0.3.0` wire schemas locked across all 19 code/spec repositories; base contracts locked at `v0.2.2`):
+All Sysruna core services now ship **RFC-001 (v2)** (`v0.3.0` wire schemas locked across all 20 code/spec repositories; base contracts locked at `v0.2.2`):
 
 - **4-Stage Modular Themes (`EreOn v1.3.0`)**: instant switching between `minimal-assistant` (single timeline), `classic-messenger` (split pane), and `retro-buddy` (1st-gen buddy popup) over one headless store.
 - **Multi-Room & Read Receipts (`syncdok v0.3.0`)**: automatic `is_private_only` / `owner_present` protection flags, 3-mode group routing (`orchestrator` / `mention_only` / `router_classified`), `max_agent_hops=3`, and `context_loaded`-gated unread counters.

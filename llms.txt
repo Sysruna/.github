@@ -1,14 +1,15 @@
 # Sysruna
 
-> Agent-Native Control Plane & 19 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
+> Agent-Native Control Plane & 20 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
 
-## Repositories (19 Code & Spec Modules)
+## Repositories (20 Code & Spec Modules)
 
 - [ufq-id](https://github.com/Sysruna/ufq-id): Post-quantum ML-KEM-768 TOFU onboarding, BLAKE3 rotating one-time identifiers, /v1/resync MAX_COUNTER_DRIFT, and Redis Lua CAS gateway.
 - [safedok](https://github.com/Sysruna/safedok): Self-hosted zero-disk RBAC-gated shared encrypted vault (AES-256-GCM, TOTP 2FA unlock, D-7/D-1 expiry webhooks, MCP 2026-07-28).
 - [sigpass](https://github.com/Sysruna/sigpass): Open agent identity, Poppy 1.0 pairwise unlinkable session, A2A v1.0.1 JWS Agent Card signer/verifier, and MCP 2026-07-28 OAuth 2.1 bridge.
 - [rolemd](https://github.com/Sysruna/rolemd): Portable ROLE.md job & guardrail specification (ISCO-08 / ISIC Rev. 5) with monotonic compiler and SKILL.md export.
 - [vestmd](https://github.com/Sysruna/vestmd): VEST.md JIT least-privilege authorization engine, OpenID AuthZEN 1.0 discovery/batch PDP, RFC 9449 DPoP, and cascade revocation.
+- [gorigate](https://github.com/Sysruna/gorigate): Dual-plane, provenance-grounded runtime security & non-destructive forensic containment sidecar (~195 MB RSS, Fail-Closed OWASP ACS, checkpoint_only, L0 dry_run, OCSF/OTel).
 - [agentapis](https://github.com/Sysruna/agentapis): Machine-readable registry of 108 ToS-verified APIs, MCP servers, and x402 v2 endpoints.
 - [toolskim](https://github.com/Sysruna/toolskim): Hybrid BM25 + multilingual vector + RRF (k=60) Tool RAG, per-caller allow-list filter, rug-pull schema-pin verifier, and 100-line context slicer.
 - [memseal](https://github.com/Sysruna/memseal): Korean-native, pre-memory PII-gated, bi-temporal hierarchical memory engine with fact superseding, provenance ACL, and v0.2.2 revocation receipts.
@@ -18,7 +19,8 @@
 - [leowser](https://github.com/Sysruna/leowser): Self-hosted privacy-first browser agent with gVisor profile, Playwright, optional Tor, zero-token playbooks, PII redaction, and safe A2UI.
 - [clearsip](https://github.com/Sysruna/clearsip): Compliant voice & SIP control bridge (LiveKit v1.8 & Pipecat WS) with 010 anti-spoofing, AI disclosure barge-in lock, DTMF scrub, and HITL pause.
 - [knokup](https://github.com/Sysruna/knokup): Multi-channel 1-Tap HITL approval and AES-256-GCM zero-trace one-shot 2FA/OTP/CAPTCHA broker.
-- [ereon](https://github.com/Sysruna/ereon): Fault-isolated thin MSA orchestrator (v1.2.0) with 3-state circuit breakers, bulkheads, idempotency cache, graceful degradation, and 6-stage AG-UI SSE loop.
+- [brefin](https://github.com/Sysruna/brefin): Unified one-way notification & alert deduplication hub (SMTP/Telegram/Web Push/Webhook, safedok late binding, quiet hours, digests, MCP 2026-07-28).
+- [ereon](https://github.com/Sysruna/ereon): Fault-isolated thin MSA orchestrator (v1.3.0) with 3-state circuit breakers, bulkheads, idempotency cache, graceful degradation, and 6-stage AG-UI SSE loop.
 - [syncdok](https://github.com/Sysruna/syncdok): ToS-safe multi-agent docking hub uniting CLI/MCP/BYOK/local agents with @mention room and burn-on-read handoff.
 - [relaypad](https://github.com/Sysruna/relaypad): Multi-agent relay QA & work board backend with cross-family team rotations, 10m timeout handoffs, milestones, and shared docs tree.
 - [vroker](https://github.com/Sysruna/vroker): Non-custodial VROKER.md protocol for paid, volunteer, and credit milestone escrow with deterministic evidence release.
@@ -37,10 +39,9 @@
 - Homepage: https://www.sysruna.com
 - Organization: https://github.com/Sysruna
 - Contact: space@sysruna.com
-- https://github.com/Sysruna/brefin — Unified one-way notification & alert deduplication hub (SMTP/Telegram/Web Push/Webhook, safedok late binding, Apache-2.0)
 
 
 ## RFC-001 (v2) — Dual-Mode UX & Cross-Room Share Protocol
 - Spec: https://github.com/Sysruna/.github/blob/main/docs/RFC-001-DUAL-MODE-UX.md
 - Wire schemas (v0.3.0, base contracts v0.2.2 unchanged): room, read-receipt, memory-entry, share-approval, theme-manifest
-- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.3.0
+- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.3.0, gorigate v0.2.2

@@ -1,6 +1,6 @@
 # Sysruna
 
-> Agent-Native Control Plane & 18 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
+> Agent-Native Control Plane & 20 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
 
 - Homepage: https://www.sysruna.com
 - Master Index: https://github.com/Sysruna/.github/blob/main/llms.txt
@@ -12,6 +12,7 @@
 - [sigpass](https://github.com/Sysruna/sigpass/blob/main/llms.txt)
 - [rolemd](https://github.com/Sysruna/rolemd/blob/main/llms.txt)
 - [vestmd](https://github.com/Sysruna/vestmd/blob/main/llms.txt)
+- [gorigate](https://github.com/Sysruna/gorigate/blob/main/llms.txt)
 - [agentapis](https://github.com/Sysruna/agentapis/blob/main/llms.txt)
 - [toolskim](https://github.com/Sysruna/toolskim/blob/main/llms.txt)
 - [memseal](https://github.com/Sysruna/memseal/blob/main/llms.txt)
@@ -21,6 +22,7 @@
 - [leowser](https://github.com/Sysruna/leowser/blob/main/llms.txt)
 - [clearsip](https://github.com/Sysruna/clearsip/blob/main/llms.txt)
 - [knokup](https://github.com/Sysruna/knokup/blob/main/llms.txt)
+- [brefin](https://github.com/Sysruna/brefin/blob/main/llms.txt)
 - [ereon](https://github.com/Sysruna/ereon/blob/main/llms.txt)
 - [syncdok](https://github.com/Sysruna/syncdok/blob/main/llms.txt)
 - [relaypad](https://github.com/Sysruna/relaypad/blob/main/llms.txt)
@@ -28,4 +30,4 @@
 
 ## RFC-001 (v2) — Dual-Mode UX & Cross-Room Share Protocol
 - Spec: https://github.com/Sysruna/.github/blob/main/docs/RFC-001-DUAL-MODE-UX.md
-- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.2.0
+- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.3.0, gorigate v0.2.2
