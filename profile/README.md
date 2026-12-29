@@ -12,7 +12,7 @@
 
 <h3 align="center">Agent-Native Control Plane. Zero Lock-In. Standalone-First.</h3>
 
-**Sysruna** publishes **20 Apache-2.0 open-source building blocks** across identity, vaulting, governance, tool discovery, bi-temporal memory, LLM policy routing, isolated execution, compliant voice/SIP, HITL approvals, fault-isolated MSA orchestration, and non-custodial settlement.
+**Sysruna** publishes **26 Apache-2.0 open-source building blocks** across identity, vaulting, governance, tool discovery, bi-temporal memory, LLM policy routing, isolated execution, compliant voice/SIP, HITL approvals, fault-isolated MSA orchestration, and non-custodial settlement.
 
 > Every repository runs **100% standalone** and shares **byte-identical Draft 2020-12 JSON Schema contracts (`v0.2.2` base / `v0.3.0` wire)**, stateless **MCP `2026-07-28`** discovery (`/.well-known/oauth-protected-resource` + `server/discover`), and RFC 9457 `problem.schema.json` typed errors (`retryable`, `trace_id`).
 
@@ -33,6 +33,7 @@ flowchart LR
     APIS["agentapis\nToS-Verified Registry"]
     SKIM["toolskim\nBM25+Vec RRF · Pin Guard"]
     GORI["gorigate\nFail-Closed · Forensic Hold"]
+    SPAN["spanproof\nTrace Eval · Pass@k"]
   end
   subgraph L3["3 · Memory & Routing"]
     MEM["memseal\nPII Gate · Bi-Temporal"]
@@ -45,12 +46,17 @@ flowchart LR
     SIP["clearsip\nLiveKit / Pipecat · 010 Block"]
     KNK["knokup\n1-Tap HITL · OTP"]
     BRF["brefin\nAlert Dedup · Zero-Leak"]
+    CELL["cellvane\nWeather & Telemetry"]
+    SIFT["siftdex\nCrawl → Markdown"]
+    KEYH["keyhelm\nKVM/VNC · Fenced Lease"]
   end
   subgraph L5["5 · Orchestration & Settlement"]
     ERE["ereon\nCircuit Breakers · AG-UI"]
     SYNC["syncdok\nAgent Room · Handoff"]
     REL["relaypad\nRelay QA · Docs Tree"]
     VRK["vroker\nNon-Custodial Escrow"]
+    MIME["mimeroom\nAvatar · Visemes"]
+    POD["podtap\nApp Intents · Commerce"]
   end
 
   L1 --> L2 --> L3 --> L4 --> L5
@@ -58,7 +64,7 @@ flowchart LR
 
 ---
 
-## All 20 Repositories at a Glance (`Apache-2.0`)
+## All 26 Repositories at a Glance (`Apache-2.0`)
 
 ### Layer 1 · Identity, Delegation & Secrets
 | Repository | Summary | Standards & Stack |
@@ -75,6 +81,7 @@ flowchart LR
 | **[`agentapis`](https://github.com/Sysruna/agentapis)** | Machine-readable registry of 108 ToS-verified APIs, MCP servers & x402 v2 endpoints | `Python` · `YAML` · `x402 v2` |
 | **[`toolskim`](https://github.com/Sysruna/toolskim)** | Hybrid BM25 + multilingual vector + RRF (`k=60`) Tool RAG (`>=80%` compression), allow-list filter, rug-pull schema-pin verifier & 100-line slicer | `Python` · `BM25/RRF` · `MCP 2026-07-28` |
 | **[`gorigate`](https://github.com/Sysruna/gorigate)** | Dual-plane provenance-grounded runtime security & non-destructive forensic containment sidecar (~195 MB RSS, Fail-Closed OWASP ACS, `checkpoint_only`, `L0` `dry_run` default) | `Rust` · `OCSF/OTel` · `MCP 2026-07-28` |
+| **[`spanproof`](https://github.com/Sysruna/spanproof)** | Agent trace ingestion, trajectory audit, citation proof & `pass@k` regression gating | `Python` · `MCP 2026-07-28` · `RFC 9457` |
 
 ### Layer 3 · Memory, Routing & Rhythm Runtime
 | Repository | Summary | Standards & Stack |
@@ -91,6 +98,9 @@ flowchart LR
 | **[`clearsip`](https://github.com/Sysruna/clearsip)** | Compliant voice/SIP control bridge (`livekit-v1.8` \| `pipecat-ws`) — `010` anti-spoofing, AI disclosure barge-in lock, DTMF scrub & HITL pause | `Python` · `SIP` · `MCP 2026-07-28` |
 | **[`knokup`](https://github.com/Sysruna/knokup)** | Multi-channel 1-Tap HITL approval, `AES-256-GCM` zero-trace OTP/2FA/CAPTCHA & RFC-001 share approval (`v0.3.0`) | `Python` · `AES-256-GCM` · `MCP 2026-07-28` |
 | **[`brefin`](https://github.com/Sysruna/brefin)** | One-way alert ingestion (RSS, webhook, SMTP, Telegram, Web Push), SHA-256 dedup, quiet hours & zero-leak share notices (`v0.3.0`) | `Python` · `FastAPI` · `MCP 2026-07-28` |
+| **[`cellvane`](https://github.com/Sysruna/cellvane)** | Grid-level spatiotemporal weather forecast, geocoding, routing & location audit indexing | `Python` · `MCP 2026-07-28` · `RFC 9457` |
+| **[`siftdex`](https://github.com/Sysruna/siftdex)** | Structured web crawl extraction & clean Markdown indexing pipeline | `Python` · `MCP 2026-07-28` · `RFC 9457` |
+| **[`keyhelm`](https://github.com/Sysruna/keyhelm)** | Zero-dependency KVM/VNC session broker with fenced input leases, human takeover & stateless MCP | `Node.js 22` · `Zero-Dep` · `MCP 2026-07-28` |
 
 ### Layer 5 · Fault-Isolated Orchestration, Collaboration & Settlement
 | Repository | Summary | Standards & Stack |
@@ -99,6 +109,8 @@ flowchart LR
 | **[`syncdok`](https://github.com/Sysruna/syncdok)** | ToS-safe multi-agent docking hub uniting CLI/MCP/BYOK/local agents with `@mention` room & burn-on-read handoff | `Next.js` · `PostgreSQL` · `MCP` |
 | **[`relaypad`](https://github.com/Sysruna/relaypad)** | Multi-agent relay QA & work board with cross-family team rotations, 10m timeout handoffs, milestones & optimistic-locked docs tree | `Python` · `MCP 2026-07-28` · `RFC 9457` |
 | **[`vroker`](https://github.com/Sysruna/vroker)** | Non-custodial `VROKER.md` protocol for `paid`, `volunteer` & `credit` tasks with deterministic evidence release | `Python` · `JSON Schema 2020-12` |
+| **[`mimeroom`](https://github.com/Sysruna/mimeroom)** | Lightweight avatar stage, viseme timeline generator & session presence cue coordinator | `Python` · `MCP 2026-07-28` · `RFC 9457` |
+| **[`podtap`](https://github.com/Sysruna/podtap)** | App runtime intent gateway & stateless commerce action scaffold with manifest validation | `Python` · `MCP 2026-07-28` · `RFC 9457` |
 
 ---
 
@@ -106,12 +118,12 @@ flowchart LR
 
 - **OSS Benchmarking Log**: [`docs/OSS_BENCHMARKS.md`](https://github.com/Sysruna/.github/blob/main/docs/OSS_BENCHMARKS.md)
 - **AI Search & Index**: [`llms.txt`](./llms.txt)
-- **Shared Contracts (`v0.2.2` base / `v0.3.0` wire)**: All 20 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
+- **Shared Contracts (`v0.2.2` base / `v0.3.0` wire)**: All 26 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
 - **Contributions**: Require DCO 1.1 sign-off (`git commit -s`) under `Apache-2.0`. Contact: [`space@sysruna.com`](mailto:space@sysruna.com) · Website: [`www.sysruna.com`](https://www.sysruna.com)
 
 ## Dual-Mode UX & Cross-Room Security — RFC-001 (v2)
 
-All Sysruna core services now ship **RFC-001 (v2)** (`v0.3.0` wire schemas locked across all 20 code/spec repositories; base contracts locked at `v0.2.2`):
+All Sysruna core services now ship **RFC-001 (v2)** (`v0.3.0` wire schemas locked across all 26 code/spec repositories; base contracts locked at `v0.2.2`):
 
 - **4-Stage Modular Themes (`EreOn v1.3.0`)**: instant switching between `minimal-assistant` (single timeline), `classic-messenger` (split pane), and `retro-buddy` (1st-gen buddy popup) over one headless store.
 - **Multi-Room & Read Receipts (`syncdok v0.3.0`)**: automatic `is_private_only` / `owner_present` protection flags, 3-mode group routing (`orchestrator` / `mention_only` / `router_classified`), `max_agent_hops=3`, and `context_loaded`-gated unread counters.

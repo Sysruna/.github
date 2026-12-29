@@ -1,6 +1,6 @@
 # Sysruna
 
-> Agent-Native Control Plane & 20 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
+> Agent-Native Control Plane & 26 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
 
 - Homepage: https://www.sysruna.com
 - Master Index: https://github.com/Sysruna/.github/blob/main/llms.txt
@@ -27,7 +27,13 @@
 - [syncdok](https://github.com/Sysruna/syncdok/blob/main/llms.txt)
 - [relaypad](https://github.com/Sysruna/relaypad/blob/main/llms.txt)
 - [vroker](https://github.com/Sysruna/vroker/blob/main/llms.txt)
+- [cellvane](https://github.com/Sysruna/cellvane/blob/main/llms.txt)
+- [siftdex](https://github.com/Sysruna/siftdex/blob/main/llms.txt)
+- [spanproof](https://github.com/Sysruna/spanproof/blob/main/llms.txt)
+- [mimeroom](https://github.com/Sysruna/mimeroom/blob/main/llms.txt)
+- [podtap](https://github.com/Sysruna/podtap/blob/main/llms.txt)
+- [keyhelm](https://github.com/Sysruna/keyhelm/blob/main/llms.txt)
 
 ## RFC-001 (v2) — Dual-Mode UX & Cross-Room Share Protocol
 - Spec: https://github.com/Sysruna/.github/blob/main/docs/RFC-001-DUAL-MODE-UX.md
-- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.3.0, gorigate v0.2.2
+- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.3.0, gorigate/cellvane/siftdex/spanproof/mimeroom/podtap/keyhelm v0.2.2

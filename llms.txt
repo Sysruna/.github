@@ -1,8 +1,8 @@
 # Sysruna
 
-> Agent-Native Control Plane & 20 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
+> Agent-Native Control Plane & 26 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
 
-## Repositories (20 Code & Spec Modules)
+## Repositories (26 Code & Spec Modules)
 
 - [ufq-id](https://github.com/Sysruna/ufq-id): Post-quantum ML-KEM-768 TOFU onboarding, BLAKE3 rotating one-time identifiers, /v1/resync MAX_COUNTER_DRIFT, and Redis Lua CAS gateway.
 - [safedok](https://github.com/Sysruna/safedok): Self-hosted zero-disk RBAC-gated shared encrypted vault (AES-256-GCM, TOTP 2FA unlock, D-7/D-1 expiry webhooks, MCP 2026-07-28).
@@ -24,6 +24,12 @@
 - [syncdok](https://github.com/Sysruna/syncdok): ToS-safe multi-agent docking hub uniting CLI/MCP/BYOK/local agents with @mention room and burn-on-read handoff.
 - [relaypad](https://github.com/Sysruna/relaypad): Multi-agent relay QA & work board backend with cross-family team rotations, 10m timeout handoffs, milestones, and shared docs tree.
 - [vroker](https://github.com/Sysruna/vroker): Non-custodial VROKER.md protocol for paid, volunteer, and credit milestone escrow with deterministic evidence release.
+- [cellvane](https://github.com/Sysruna/cellvane): Grid-level spatiotemporal weather and telemetry indexing engine with location audit logs (portal: https://www.sysruna.com/oss/cellvane).
+- [siftdex](https://github.com/Sysruna/siftdex): Structured web crawl extraction and clean markdown indexing service (portal: https://www.sysruna.com/oss/siftdex).
+- [spanproof](https://github.com/Sysruna/spanproof): Agent trace evaluation, citation proof, and pass@k regression grading engine (portal: https://www.sysruna.com/oss/spanproof).
+- [mimeroom](https://github.com/Sysruna/mimeroom): Lightweight avatar stage, viseme timeline, and session cue coordinator (portal: https://www.sysruna.com/oss/mimeroom).
+- [podtap](https://github.com/Sysruna/podtap): App runtime intent gateway and stateless commerce action scaffold (portal: https://www.sysruna.com/oss/podtap).
+- [keyhelm](https://github.com/Sysruna/keyhelm): Zero-dependency KVM/VNC session broker with generation-fenced leases, human takeover safety, and stateless MCP 2026-07-28 routing (portal: https://www.sysruna.com/oss/keyhelm).
 
 ## Shared Contracts (`v0.2.2`) & Docs
 
@@ -44,4 +50,4 @@
 ## RFC-001 (v2) — Dual-Mode UX & Cross-Room Share Protocol
 - Spec: https://github.com/Sysruna/.github/blob/main/docs/RFC-001-DUAL-MODE-UX.md
 - Wire schemas (v0.3.0, base contracts v0.2.2 unchanged): room, read-receipt, memory-entry, share-approval, theme-manifest
-- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.3.0, gorigate v0.2.2
+- Releases: ereon v1.3.0, syncdok/memseal/vestmd/knokup/brefin/sigpass v0.3.0, rolemd v1.3.0, gorigate/cellvane/siftdex/spanproof/mimeroom/podtap/keyhelm v0.2.2
