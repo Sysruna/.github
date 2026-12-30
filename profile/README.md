@@ -5,6 +5,8 @@
 <p align="center">
   <a href="https://www.sysruna.com"><img src="https://img.shields.io/badge/Website-sysruna.com-0ea5e9?style=flat-square&logo=googlechrome&logoColor=white" alt="Website" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Index-llms.txt-22d3ee?style=flat-square" alt="llms.txt" /></a>
+  <a href="./llms-full.txt"><img src="https://img.shields.io/badge/Full%20Context-llms--full.txt-0284c7?style=flat-square" alt="llms-full.txt" /></a>
+  <a href="https://securityscorecards.dev/viewer/?uri=github.com/Sysruna/ereon"><img src="https://api.securityscorecards.dev/projects/github.com/Sysruna/ereon/badge?style=flat-square" alt="OpenSSF Scorecard" /></a>
   <a href="https://github.com/Sysruna/rolemd/blob/main/schemas/contracts/contracts.lock.json"><img src="https://img.shields.io/badge/Shared%20Contracts-v0.2.2%20%C2%B7%20Wire%20v0.3.0-6366f1?style=flat-square" alt="Shared Contracts v0.2.2 / Wire v0.3.0" /></a>
   <a href="https://github.com/Sysruna"><img src="https://img.shields.io/badge/Protocols-MCP%202026--07--28%20%C2%B7%20A2A%201.0.1%20%C2%B7%20AuthZEN%201.0%20%C2%B7%20Poppy%201.0-10b981?style=flat-square" alt="Open Protocols" /></a>
   <a href="mailto:space@sysruna.com"><img src="https://img.shields.io/badge/Contact-space%40sysruna.com-334155?style=flat-square" alt="Contact" /></a>
@@ -34,11 +36,14 @@ flowchart LR
     SKIM["toolskim\nBM25+Vec RRF · Pin Guard"]
     GORI["gorigate\nFail-Closed · Forensic Hold"]
     SPAN["spanproof\nTrace Eval · Pass@k"]
+    SEED["seednow\nGrants & Credits · EN/KO"]
+    FACT["factscan\nCitation DAG · Evidence"]
   end
   subgraph L3["3 · Memory & Routing"]
     MEM["memseal\nPII Gate · Bi-Temporal"]
     WAY["wayve\nSAAR Affinity · Cost Shim"]
     FIVE["fromfive\n0-Token 5m Daemon"]
+    FOLK["folkdex\nKinship FSM · KASI Lunar"]
   end
   subgraph L4["4 · Execution, Voice & HITL"]
     KAG["kaged\ngVisor · JCS Receipts"]
@@ -49,6 +54,7 @@ flowchart LR
     CELL["cellvane\nWeather & Telemetry"]
     SIFT["siftdex\nCrawl → Markdown"]
     KEYH["keyhelm\nKVM/VNC · Fenced Lease"]
+    TILT["tiltmo\nKooima 3D · RAM Privacy"]
   end
   subgraph L5["5 · Orchestration & Settlement"]
     ERE["ereon\nCircuit Breakers · AG-UI"]
@@ -57,6 +63,7 @@ flowchart LR
     VRK["vroker\nNon-Custodial Escrow"]
     MIME["mimeroom\nAvatar · Visemes"]
     POD["podtap\nApp Intents · Commerce"]
+    ASK["askbay\nZero-DB Issue Intake"]
   end
 
   L1 --> L2 --> L3 --> L4 --> L5
@@ -82,6 +89,8 @@ flowchart LR
 | **[`toolskim`](https://github.com/Sysruna/toolskim)** | Hybrid BM25 + multilingual vector + RRF (`k=60`) Tool RAG (`>=80%` compression), allow-list filter, rug-pull schema-pin verifier & 100-line slicer | `Python` · `BM25/RRF` · `MCP 2026-07-28` |
 | **[`gorigate`](https://github.com/Sysruna/gorigate)** | Dual-plane provenance-grounded runtime security & non-destructive forensic containment sidecar (~195 MB RSS, Fail-Closed OWASP ACS, `checkpoint_only`, `L0` `dry_run` default) | `Rust` · `OCSF/OTel` · `MCP 2026-07-28` |
 | **[`spanproof`](https://github.com/Sysruna/spanproof)** | Agent trace ingestion, trajectory audit, citation proof & `pass@k` regression gating | `Python` · `MCP 2026-07-28` · `RFC 9457` |
+| **[`seednow`](https://github.com/Sysruna/seednow)** | Clean-room global & Korean startup grants, credits, accelerators & visas aggregator (Active-Only, Fail-Closed, EN/KO live at `seednow.sysruna.com`) | `Python` · `SQLite FTS5` · `EN/KO` |
+| **[`factscan`](https://github.com/Sysruna/factscan)** | Provenance-first news & media evidence contracts, citation DAG & KR/US Tier-0/1 source packs (Stage-1 incubating in `siftdex`) | `Python` · `JSON Schema` |
 
 ### Layer 3 · Memory, Routing & Rhythm Runtime
 | Repository | Summary | Standards & Stack |
@@ -89,6 +98,7 @@ flowchart LR
 | **[`memseal`](https://github.com/Sysruna/memseal)** | Korean-native, pre-memory PII-gated, bi-temporal memory engine with `factKey` superseding, `<500`-token Core Memory & revocation receipts | `Python` · `SQLite WAL` · `MCP 2026-07-28` |
 | **[`wayve`](https://github.com/Sysruna/wayve)** | ToS-safe, zero-secret LLM policy, SAAR sticky KV cache-affinity & cost shim (`Bifrost` / `vLLM Semantic Router` / `agentgateway` / BYOK / Local) | `Python` · `OpenAI API` · `MCP 2026-07-28` |
 | **[`fromfive`](https://github.com/Sysruna/fromfive)** | Standalone 0-token 5-minute watch daemon, 2-error & cost circuit breakers, KR/EU AI disclosure & durable queue hook | `Python` · `KR/EU AI Act` · `RFC 9457` |
+| **[`folkdex`](https://github.com/Sysruna/folkdex)** | Local-first personal identity, Korean Civil Act kinship FSM, 321B KASI lunar calendar (1900–2050) & crypto-shredding CRM MCP | `Python 3.12` · `MCP 2026-07-28` |
 
 ### Layer 4 · Isolated Execution, Browser, Voice/SIP & HITL
 | Repository | Summary | Standards & Stack |
@@ -101,6 +111,7 @@ flowchart LR
 | **[`cellvane`](https://github.com/Sysruna/cellvane)** | Grid-level spatiotemporal weather forecast, geocoding, routing & location audit indexing | `Python` · `MCP 2026-07-28` · `RFC 9457` |
 | **[`siftdex`](https://github.com/Sysruna/siftdex)** | Structured web crawl extraction & clean Markdown indexing pipeline | `Python` · `MCP 2026-07-28` · `RFC 9457` |
 | **[`keyhelm`](https://github.com/Sysruna/keyhelm)** | Zero-dependency KVM/VNC session broker with fenced input leases, human takeover & stateless MCP | `Node.js 22` · `Zero-Dep` · `MCP 2026-07-28` |
+| **[`tiltmo`](https://github.com/Sysruna/tiltmo)** | Head-coupled Kooima (2008) off-axis 3D spatial viewport & transparent display runtime with RAM-only privacy & KR legal guardrails | `TypeScript` · `Three.js r187` |
 
 ### Layer 5 · Fault-Isolated Orchestration, Collaboration & Settlement
 | Repository | Summary | Standards & Stack |
@@ -111,19 +122,13 @@ flowchart LR
 | **[`vroker`](https://github.com/Sysruna/vroker)** | Non-custodial `VROKER.md` protocol for `paid`, `volunteer` & `credit` tasks with deterministic evidence release | `Python` · `JSON Schema 2020-12` |
 | **[`mimeroom`](https://github.com/Sysruna/mimeroom)** | Lightweight avatar stage, viseme timeline generator & session presence cue coordinator | `Python` · `MCP 2026-07-28` · `RFC 9457` |
 | **[`podtap`](https://github.com/Sysruna/podtap)** | App runtime intent gateway & stateless commerce action scaffold with manifest validation | `Python` · `MCP 2026-07-28` · `RFC 9457` |
-
----
-
-| **[`seednow`](https://github.com/Sysruna/seednow)** | Clean-room global & Korean startup grants, credits, accelerators & visas aggregator (Active-Only, Fail-Closed, EN/KO live at `seednow.sysruna.com`) | `Python` · `SQLite FTS5` · `MCP` |
 | **[`askbay`](https://github.com/Sysruna/askbay)** | Zero-DB multi-repo GitHub issue intake portal on Cloudflare Workers + PKCS#8 App + Turnstile + Standard Webhooks 1.0 + 6-rule agent sanitizer | `TypeScript` · `Workers` |
-| **[`folkdex`](https://github.com/Sysruna/folkdex)** | Local-first personal identity, Korean Civil Act kinship FSM, 321B KASI lunar calendar (1900–2050) & crypto-shredding CRM MCP | `Python 3.12` · `MCP 2026-07-28` |
-| **[`factscan`](https://github.com/Sysruna/factscan)** | Provenance-first news & media evidence contracts, citation DAG & KR/US Tier-0/1 source packs (Stage-1 incubating in `siftdex`) | `Python` · `JSON Schema` |
-| **[`tiltmo`](https://github.com/Sysruna/tiltmo)** | Head-coupled Kooima (2008) off-axis 3D spatial viewport & transparent display runtime with RAM-only privacy & KR legal guardrails | `TypeScript` · `Three.js r187` |
+
 
 ## Benchmarking & Open-Source Hygiene
 
 - **OSS Benchmarking Log**: [`docs/OSS_BENCHMARKS.md`](https://github.com/Sysruna/.github/blob/main/docs/OSS_BENCHMARKS.md)
-- **AI Search & Index**: [`llms.txt`](./llms.txt)
+- **AI Search & Index**: [`llms.txt`](./llms.txt) · [`llms-full.txt`](./llms-full.txt) · [`README.ko.md`](../README.ko.md)
 - **Shared Contracts (`v0.2.2` base / `v0.3.0` wire)**: All 31 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
 - **Contributions**: Require DCO 1.1 sign-off (`git commit -s`) under `Apache-2.0`. Contact: [`space@sysruna.com`](mailto:space@sysruna.com) · Website: [`www.sysruna.com`](https://www.sysruna.com)
 

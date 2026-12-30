@@ -30,7 +30,7 @@ One shared backend engine powers both a **Single Assistant timeline** (`minimal-
 
 ## 3. Shared Wire Schemas (`v0.3.0`)
 
-Locked under `schemas/contracts/contracts.lock.json` (`wire_schemas`) across all 19 code/spec repositories:
+Locked under `schemas/contracts/contracts.lock.json` (`wire_schemas`) across core RFC-001 wire-enabled repositories (with base `v0.2.2` contracts locked across all 31 code/spec repositories):
 - `schemas/room.schema.json` (`https://schemas.sysruna.com/syncdok/0.3.0/room.schema.json`)
 - `schemas/read-receipt.schema.json` (`https://schemas.sysruna.com/syncdok/0.3.0/read-receipt.schema.json`)
 - `schemas/memory-entry.schema.json` (`https://schemas.sysruna.com/memseal/0.3.0/memory-entry.schema.json`)
