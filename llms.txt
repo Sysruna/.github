@@ -1,8 +1,8 @@
 # Sysruna
 
-> Agent-Native Control Plane & 26 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
+> Agent-Native Control Plane & 31 standalone Apache-2.0 open-source building blocks for AI agents. Byte-pinned v0.2.2 Draft 2020-12 contracts, stateless MCP 2026-07-28, A2A v1.0.1, Poppy 1.0, and OpenID AuthZEN 1.0.
 
-## Repositories (26 Code & Spec Modules)
+## Repositories (31 Code & Spec Modules)
 
 - [ufq-id](https://github.com/Sysruna/ufq-id): Post-quantum ML-KEM-768 TOFU onboarding, BLAKE3 rotating one-time identifiers, /v1/resync MAX_COUNTER_DRIFT, and Redis Lua CAS gateway.
 - [safedok](https://github.com/Sysruna/safedok): Self-hosted zero-disk RBAC-gated shared encrypted vault (AES-256-GCM, TOTP 2FA unlock, D-7/D-1 expiry webhooks, MCP 2026-07-28).
@@ -30,6 +30,12 @@
 - [mimeroom](https://github.com/Sysruna/mimeroom): Lightweight avatar stage, viseme timeline, and session cue coordinator (portal: https://www.sysruna.com/oss/mimeroom).
 - [podtap](https://github.com/Sysruna/podtap): App runtime intent gateway and stateless commerce action scaffold (portal: https://www.sysruna.com/oss/podtap).
 - [keyhelm](https://github.com/Sysruna/keyhelm): Zero-dependency KVM/VNC session broker with generation-fenced leases, human takeover safety, and stateless MCP 2026-07-28 routing (portal: https://www.sysruna.com/oss/keyhelm).
+
+- [seednow](https://github.com/Sysruna/seednow): Clean-room global & Korean startup grants, credits, accelerators & visas aggregator (Active-Only, Fail-Closed, Apache-2.0/CC BY 4.0, EN/KO, live: https://seednow.sysruna.com).
+- [askbay](https://github.com/Sysruna/askbay): Zero-DB, zero-cost multi-repo GitHub issue intake portal on Cloudflare Workers + PKCS#8 GitHub App + Turnstile + Standard Webhooks 1.0 + 6-rule AI-agent sanitizer.
+- [folkdex](https://github.com/Sysruna/folkdex): Local-first personal identity, Korean Civil Act kinship graph, 321B KASI lunar calendar (1900-2050), crypto-shredding HMAC chain & least-privilege CRM MCP 2026-07-28.
+- [factscan](https://github.com/Sysruna/factscan): Provenance-first news & media evidence specification, citation DAG & KR/US Tier-0/1 source packs (Stage-1 incubating in Sysruna/siftdex).
+- [tiltmo](https://github.com/Sysruna/tiltmo): Head-coupled Kooima (2008) off-axis 3D spatial viewport & transparent display runtime with RAM-only eye-pose privacy and KR light-pollution/signage/PIPA guardrails.
 
 ## Shared Contracts (`v0.2.2`) & Docs
 

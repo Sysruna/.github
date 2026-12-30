@@ -26,3 +26,12 @@ Every adopted improvement strictly respects Sysruna principles: **permissive lic
 | `VRM` / Viseme Timeline Decoupling | `MIT` | `Sysruna/mimeroom` | Renderer-agnostic avatar packs, viseme cues & presence sync |
 | Non-Custodial Intent Spec | Open Pattern | `Sysruna/podtap` | Zero-custody checkout intent drafting & strict miniapp manifest validation |
 | `RFB 3.3/3.8` · HTTP/WS Bridge Boundary | Protocol Isolation | `Sysruna/keyhelm` | Zero-dep Node.js KVM/VNC broker keeping GPL/AGPL hardware stacks strictly outside core |
+
+## Wave 3 Benchmarks — Grants, Zero-DB Intake, Privacy CRM, Evidence DAG & Spatial Display (`2026-12-30`)
+| Reference / Standard | License | Sysruna Module | Key Design Adoption |
+|---|---|---|---|
+| Active-Only Grant Curation + `schema.org` | `Apache-2.0` / `CC BY 4.0` | `Sysruna/seednow` | Fail-Closed Retention, bilingual EN/KO UI & static RSS/ICS/MCP feeds |
+| Standard Webhooks 1.0 + Turnstile + PKCS#8 | `Apache-2.0` | `Sysruna/askbay` | Zero-DB Workers intake, IPv6 `/64` buckets, 6-rule AI-agent sanitizer & DoH SSRF firewall |
+| Korean Civil Act Arts. 767–777 + KASI + vCard 4.0 | `Apache-2.0` | `Sysruna/folkdex` | 5-state kinship FSM, 321B KASI lunar table (1900–2050), crypto-shredding HMAC audit chain |
+| `origin-count` Citation DAG + C2PA | `Apache-2.0` | `Sysruna/factscan` (`siftdex`) | `headline_only` WAL, `<=120`-char span, zero `isFake` score & Fail-Closed outage states |
+| Kooima (2008) + Three.js r187 + PIPC 2026-12 | `Apache-2.0` / `MIT` | `Sysruna/tiltmo` | Off-axis fixed window, RAM-only eye pose, KR light-pollution `zone_1..4` & active indicator gate |

@@ -12,7 +12,7 @@
 
 <h3 align="center">Agent-Native Control Plane. Zero Lock-In. Standalone-First.</h3>
 
-**Sysruna** publishes **26 Apache-2.0 open-source building blocks** across identity, vaulting, governance, tool discovery, bi-temporal memory, LLM policy routing, isolated execution, compliant voice/SIP, HITL approvals, fault-isolated MSA orchestration, and non-custodial settlement.
+**Sysruna** publishes **31 Apache-2.0 open-source building blocks** across identity, vaulting, governance, tool discovery, bi-temporal memory, LLM policy routing, isolated execution, compliant voice/SIP, HITL approvals, fault-isolated MSA orchestration, and non-custodial settlement.
 
 > Every repository runs **100% standalone** and shares **byte-identical Draft 2020-12 JSON Schema contracts (`v0.2.2` base / `v0.3.0` wire)**, stateless **MCP `2026-07-28`** discovery (`/.well-known/oauth-protected-resource` + `server/discover`), and RFC 9457 `problem.schema.json` typed errors (`retryable`, `trace_id`).
 
@@ -64,7 +64,7 @@ flowchart LR
 
 ---
 
-## All 26 Repositories at a Glance (`Apache-2.0`)
+## All 31 Repositories at a Glance (`Apache-2.0`)
 
 ### Layer 1 · Identity, Delegation & Secrets
 | Repository | Summary | Standards & Stack |
@@ -114,16 +114,22 @@ flowchart LR
 
 ---
 
+| **[`seednow`](https://github.com/Sysruna/seednow)** | Clean-room global & Korean startup grants, credits, accelerators & visas aggregator (Active-Only, Fail-Closed, EN/KO live at `seednow.sysruna.com`) | `Python` · `SQLite FTS5` · `MCP` |
+| **[`askbay`](https://github.com/Sysruna/askbay)** | Zero-DB multi-repo GitHub issue intake portal on Cloudflare Workers + PKCS#8 App + Turnstile + Standard Webhooks 1.0 + 6-rule agent sanitizer | `TypeScript` · `Workers` |
+| **[`folkdex`](https://github.com/Sysruna/folkdex)** | Local-first personal identity, Korean Civil Act kinship FSM, 321B KASI lunar calendar (1900–2050) & crypto-shredding CRM MCP | `Python 3.12` · `MCP 2026-07-28` |
+| **[`factscan`](https://github.com/Sysruna/factscan)** | Provenance-first news & media evidence contracts, citation DAG & KR/US Tier-0/1 source packs (Stage-1 incubating in `siftdex`) | `Python` · `JSON Schema` |
+| **[`tiltmo`](https://github.com/Sysruna/tiltmo)** | Head-coupled Kooima (2008) off-axis 3D spatial viewport & transparent display runtime with RAM-only privacy & KR legal guardrails | `TypeScript` · `Three.js r187` |
+
 ## Benchmarking & Open-Source Hygiene
 
 - **OSS Benchmarking Log**: [`docs/OSS_BENCHMARKS.md`](https://github.com/Sysruna/.github/blob/main/docs/OSS_BENCHMARKS.md)
 - **AI Search & Index**: [`llms.txt`](./llms.txt)
-- **Shared Contracts (`v0.2.2` base / `v0.3.0` wire)**: All 26 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
+- **Shared Contracts (`v0.2.2` base / `v0.3.0` wire)**: All 31 code/spec repositories ship byte-identical `schemas/contracts/` verified via `tools/verify_contracts.py` on every push.
 - **Contributions**: Require DCO 1.1 sign-off (`git commit -s`) under `Apache-2.0`. Contact: [`space@sysruna.com`](mailto:space@sysruna.com) · Website: [`www.sysruna.com`](https://www.sysruna.com)
 
 ## Dual-Mode UX & Cross-Room Security — RFC-001 (v2)
 
-All Sysruna core services now ship **RFC-001 (v2)** (`v0.3.0` wire schemas locked across all 26 code/spec repositories; base contracts locked at `v0.2.2`):
+All Sysruna core services now ship **RFC-001 (v2)** (`v0.3.0` wire schemas locked across all 31 code/spec repositories; base contracts locked at `v0.2.2`):
 
 - **4-Stage Modular Themes (`EreOn v1.3.0`)**: instant switching between `minimal-assistant` (single timeline), `classic-messenger` (split pane), and `retro-buddy` (1st-gen buddy popup) over one headless store.
 - **Multi-Room & Read Receipts (`syncdok v0.3.0`)**: automatic `is_private_only` / `owner_present` protection flags, 3-mode group routing (`orchestrator` / `mention_only` / `router_classified`), `max_agent_hops=3`, and `context_loaded`-gated unread counters.
